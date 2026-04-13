@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Console | DigiPulse Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Dashboard-specific tweaks */
+        .metric-table th, .metric-table td { padding: 12px 10px; font-size: 0.85rem;}
+        
+        /* Forced Visibility for Dashboard Content */
+        .content-section { opacity: 1 !important; visibility: visible !important; display: none; }
+        .content-section.active-visible { display: block; }
+        .stat-card, .alert-card, .dashboard-grid { opacity: 1 !important; transform: none !important; }
+
+        /* Dashboard Scale adjustments for breakpoints */
+        @media (max-width: 1024px) {
+            .stat-card h2 { font-size: 1.8rem; }
+        }
+        @media (max-width: 425px) {
+            .stat-card h3 { font-size: 1.2rem !important; }
+            .dashboard-header-sticky { padding: 15px 0; margin-bottom: 20px;}
+        }
+        @media (max-width: 375px) {
+            .stat-card h2 { font-size: 1.5rem; }
+            .metric-table { display: block; overflow-x: auto; white-space: nowrap; }
+        }
+    </style>
+    <link rel="icon" type="image/webp" href="assets/stackly logo RED.webp">
+</head>
+<body style="background: var(--dashboard-bg);">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-logo">
+            <img src="assets/stackly logo RED.webp" alt="Stackly Logo">
+        </a>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active" data-section="dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> <span>Campaign Console</span></a></li>
+            <li><a href="#" data-section="clients"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> <span>Traffic Pipelines</span></a></li>
+            <li><a href="#" data-section="campaigns"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> <span>Ad Spend Metrics</span></a></li>
+            <li><a href="#" data-section="vault"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg> <span>Creatives Vault</span></a></li>
+            <li><a href="#" data-section="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg> <span>API Connections</span></a></li>
+        </ul>
+        <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05);">
+            <a href="index.html" class="logout-link" style="color: #ef4444;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> <span>Terminate Session</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="dashboard-header-sticky">
+            <div class="dashboard-header-content">
+                <div class="console-title">Campaign Console</div>
+                <div class="user-block">
+                    <div class="user-info hide-mobile" style="text-align: right;">
+                        <div class="user-name" id="userEmailDisplay">director@digipulse.ai</div>
+                        <div class="user-role">ALGORITHMIC COMMANDER</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+      <div id="dashboard-section" class="content-section dashboard-overview-alt" style="max-width: 1400px; margin: 0 auto; padding: 20px;">
+    
+    <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 30px;">
+        <div class="stat-card" style="flex: 1; min-width: 280px; background: var(--dark); color: #fff; padding: 20px 25px; border-radius: 24px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <div>
+                <p style="font-size: 0.65rem; font-weight: 800; opacity: 0.6; text-transform: uppercase; letter-spacing: 1.5px;">Global Status</p>
+                <h3 style="font-family: 'Space Grotesk'; margin-top: 5px; color: #fff;">Systems Operational</h3>
+            </div>
+            <div style="width: 12px; height: 12px; background: #10B981; border-radius: 50%; box-shadow: 0 0 15px #10B981; animation: pulse 2s infinite;"></div>
+        </div>
+        
+        <div style="flex: 2; min-width: 300px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <div class="stat-card" style="flex: 1; min-width: 140px; background: #fff; border: 1px solid var(--border); padding: 15px; border-radius: 20px; display: flex; flex-direction: column; justify-content: center;">
+                <span style="font-size: 0.65rem; font-weight: 800; color: var(--text-muted);">ACTIVE USERS</span>
+                <h2 style="font-family: 'Space Grotesk'; font-weight: 700; color: var(--dark);">4,829 <small style="color: #10B981; font-size: 0.7rem;">+12%</small></h2>
+            </div>
+            <div class="stat-card" style="flex: 1; min-width: 140px; background: #fff; border: 1px solid var(--border); padding: 15px; border-radius: 20px; display: flex; flex-direction: column; justify-content: center;">
+                <span style="font-size: 0.65rem; font-weight: 800; color: var(--text-muted);">SERVER LOAD</span>
+                <h2 style="font-family: 'Space Grotesk'; font-weight: 700; color: var(--dark);">22.4%</h2>
+            </div>
+            <div class="stat-card" style="flex: 1; min-width: 140px; background: #fff; border: 1px solid var(--border); padding: 15px; border-radius: 20px; display: flex; flex-direction: column; justify-content: center;">
+                <span style="font-size: 0.65rem; font-weight: 800; color: var(--text-muted);">API LATENCY</span>
+                <h2 style="font-family: 'Space Grotesk'; font-weight: 700; color: var(--dark);">42ms</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid" style="margin-bottom: 30px;">
+        
+        <div class="stat-card" style="background: #fff; border: 1px solid var(--border); border-radius: 32px; padding: 30px; display: flex; flex-direction: column; gap: 25px;">
+            <h3 style="font-family: 'Space Grotesk'; margin-bottom: 5px;">Strategic Targets</h3>
+            
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; font-weight: 700;">
+                    <span>Q2 Revenue Goal</span>
+                    <span style="color: var(--primary);">$1.2M / $2M</span>
+                </div>
+                <div style="height: 8px; background: #f1f5f9; border-radius: 10px; overflow: hidden;">
+                    <div style="width: 60%; height: 100%; background: var(--dark);"></div>
+                </div>
+            </div>
+
+            <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.8rem; font-weight: 700;">
+                    <span>User Retention</span>
+                    <span style="color: #10B981;">94%</span>
+                </div>
+                <div style="height: 8px; background: #f1f5f9; border-radius: 10px; overflow: hidden;">
+                    <div style="width: 94%; height: 100%; background: #10B981;"></div>
+                </div>
+            </div>
+
+            <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border);">
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.6;">
+                    <strong>AI Recommendation:</strong> Shift 15% more compute power to the <em>Asia-South</em> region.
+                </p>
+            </div>
+        </div>
+
+        <div class="stat-card" style="background: #fff; border: 1px solid var(--border); border-radius: 32px; padding: 30px; position: relative; overflow: hidden;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px;">
+                <h3 style="font-family: 'Space Grotesk';">Ecosystem Pulse</h3>
+                <span style="font-size: 0.7rem; font-weight: 800; background: #f1f5f9; padding: 4px 12px; border-radius: 20px;">LIVE SYNC</span>
+            </div>
+
+            <div style="height: 180px; display: flex; align-items: flex-end; gap: 8px;">
+                <div style="flex: 1; height: 30%; background: #e2e8f0; border-radius: 4px;"></div>
+                <div style="flex: 1; height: 50%; background: #e2e8f0; border-radius: 4px;"></div>
+                <div style="flex: 1; height: 90%; background: var(--primary); border-radius: 4px; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);"></div>
+                <div style="flex: 1; height: 40%; background: #e2e8f0; border-radius: 4px;"></div>
+                <div style="flex: 1; height: 75%; background: var(--dark); border-radius: 4px;"></div>
+                <div style="flex: 1; height: 60%; background: #e2e8f0; border-radius: 4px;"></div>
+                <div style="flex: 1; height: 85%; background: #10B981; border-radius: 4px;"></div>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; margin-top: 20px; font-size: 0.65rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+            </div>
+        </div>
+
+        <div class="alert-card" style="display: flex; flex-direction: column; gap: 15px;">
+            <div style="background: #fff; border: 1px solid var(--border); padding: 25px; border-radius: 28px;">
+                <span style="font-size: 0.6rem; font-weight: 900; color: #ef4444; text-transform: uppercase;">Security Alert</span>
+                <p style="font-size: 0.85rem; font-weight: 700; margin-top: 8px;">Unrecognized Login</p>
+                <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 4px;">Detected from Stockholm, SE</p>
+            </div>
+            <div style="background: #fff; border: 1px solid var(--border); padding: 25px; border-radius: 28px;">
+                <span style="font-size: 0.6rem; font-weight: 900; color: var(--primary); text-transform: uppercase;">New Integration</span>
+                <p style="font-size: 0.85rem; font-weight: 700; margin-top: 8px;">Stripe Gateway 2.0</p>
+            </div>
+            <div style="background: var(--dark); color: #fff; padding: 25px; border-radius: 28px; text-align: center;">
+                <a href="404.html" style="width: 100%; padding: 12px; background: #fff; color: var(--dark); border: none; border-radius: 14px; font-weight: 700; font-size: 0.75rem; cursor: pointer;">Download PDF</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card" style="background: #fff; border: 1px solid var(--border); border-radius: 32px; overflow: hidden;">
+        <div style="padding: 25px 35px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <h3 style="font-family: 'Space Grotesk';">Active Data Stream</h3>
+            <div style="display: flex; gap: 15px;">
+                <a href="404.html" style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted);">EXPORT CSV</a>
+                <a href="404.html" style="font-size: 0.75rem; font-weight: 700; color: var(--primary);">VIEW ALL</a>
+            </div>
+        </div>
+        
+        <div class="metric-table">
+            <table style="width: 100%; border-collapse: collapse;">
+                <tbody>
+                    <tr onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='transparent'" style="transition: background 0.3s; border-bottom: 1px solid var(--border);">
+                        <td style="padding: 20px;">
+                            <div style="display: flex; align-items: center;">
+                                <div style="width: 40px; height: 40px; background: rgba(59, 130, 246, 0.1); color: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; margin-right: 15px;">IN</div>
+                                <div>
+                                    <p style="font-weight: 700; margin: 0;">Internal API Request</p>
+                                    <p style="font-size: 0.7rem; color: var(--text-muted); margin: 0;">/api/v2/auth/verify</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="padding: 20px; text-align: center;">
+                            <span style="font-size: 0.75rem; font-weight: 700; padding: 6px 14px; background: rgba(16, 185, 129, 0.1); color: #10B981; border-radius: 30px;">200 OK</span>
+                        </td>
+                        <td style="padding: 20px; text-align: right;">
+                            <p style="font-weight: 800; margin: 0;">0.002s</p>
+                            <p style="font-size: 0.65rem; color: var(--text-muted); margin: 0;">10:42 PM</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.3); opacity: 0.7; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+    
+    .dashboard-overview-alt .stat-card {
+        margin-bottom: 0; /* Override existing margins for the new bento layout */
+    }
+</style>
+
+        <!-- Traffic Pipelines Module -->
+       <div id="clients-section" class="content-section dashboard-content-wrapper" style="display: none; padding-top: 20px;">
+    
+    <h3 style="font-family: 'Space Grotesk'; margin-bottom: 25px; display: flex; align-items: center; gap: 10px;">
+        Traffic Pipelines
+    </h3>
+
+    <div class="stat-card" style="background: #fff; border: 1px solid var(--border); border-radius: 24px; overflow: hidden;">
+        <div class="metric-table">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: #f8fafc; border-bottom: 1px solid var(--border);">
+                        <th style="text-align: left; padding: 15px 20px;">Source Node</th>
+                        <th style="text-align: left; padding: 15px 20px;">Impressions</th>
+                        <th style="text-align: left; padding: 15px 20px;">Clicks</th>
+                        <th style="text-align: left; padding: 15px 20px;">Leads</th>
+                        <th style="text-align: right; padding: 15px 20px;">CVR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 15px 20px; font-weight: 700;">Meta Organic Core</td>
+                        <td style="padding: 15px 20px;">1.4M</td>
+                        <td style="padding: 15px 20px;">82,400</td>
+                        <td style="padding: 15px 20px;">3,124</td>
+                        <td style="padding: 15px 20px; text-align: right; color: #10B981; font-weight: 800;">3.7%</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 15px 20px; font-weight: 700;">TikTok Scaled Broad</td>
+                        <td style="padding: 15px 20px;">3.2M</td>
+                        <td style="padding: 15px 20px;">145,000</td>
+                        <td style="padding: 15px 20px;">2,800</td>
+                        <td style="padding: 15px 20px; text-align: right; color: #ef4444; font-weight: 800;">1.9%</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px 20px; font-weight: 700;">Programmatic Context</td>
+                        <td style="padding: 15px 20px;">850k</td>
+                        <td style="padding: 15px 20px;">12,000</td>
+                        <td style="padding: 15px 20px;">1,450</td>
+                        <td style="padding: 15px 20px; text-align: right; color: #10B981; font-weight: 800;">12.0%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <h4 style="font-family: 'Space Grotesk'; margin-top: 30px; margin-bottom: 20px;">Channel Growth Trajectory</h4>
+    
+    <div class="dashboard-grid" style="margin-bottom: 30px;">
+        
+        <div class="stat-card" style="text-align: center; border: 1px solid var(--border); background: #fff; padding: 25px; border-radius: 24px;">
+            <div style="width: 54px; height: 54px; border-radius: 14px; background: rgba(59, 130, 246, 0.05); color: var(--primary); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; border: 1px solid rgba(59, 130, 246, 0.1);">
+                <div style="width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 15px solid var(--primary); transform: skewX(-20deg);"></div>
+            </div>
+            <p style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 1px;">Data Throughput</p>
+            <h2 style="font-family: 'Space Grotesk'; color: var(--dark); margin: 8px 0;">842 <small style="font-size: 0.8rem; color: var(--text-muted);">GB/s</small></h2>
+            <div style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; background: rgba(16, 185, 129, 0.1); border-radius: 50px;">
+                <span style="font-size: 0.7rem; color: #10B981; font-weight: 700;">+14.2% Peak</span>
+            </div>
+        </div>
+
+        <div class="stat-card" style="text-align: center; border: 1px solid var(--border); background: #fff; padding: 25px; border-radius: 24px;">
+            <div style="width: 54px; height: 54px; border-radius: 14px; background: rgba(239, 68, 68, 0.05); color: #ef4444; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; border: 1px solid rgba(239, 68, 68, 0.1);">
+                <div style="display: flex; align-items: flex-end; gap: 3px; height: 15px;">
+                    <div style="width: 3px; height: 60%; background: #ef4444; border-radius: 2px;"></div>
+                    <div style="width: 3px; height: 100%; background: #ef4444; border-radius: 2px;"></div>
+                    <div style="width: 3px; height: 40%; background: #ef4444; border-radius: 2px;"></div>
+                </div>
+            </div>
+            <p style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 1px;">System Latency</p>
+            <h2 style="font-family: 'Space Grotesk'; color: var(--dark); margin: 8px 0;">18.4 <small style="font-size: 0.8rem; color: var(--text-muted);">ms</small></h2>
+            <div style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; background: rgba(239, 68, 68, 0.1); border-radius: 50px;">
+                <span style="font-size: 0.7rem; color: #ef4444; font-weight: 700;">-2.1ms Drift</span>
+            </div>
+        </div>
+
+        <div class="stat-card" style="text-align: center; border: 1px solid var(--border); background: var(--dark); padding: 25px; border-radius: 24px; color: #fff;">
+            <div style="width: 54px; height: 54px; border-radius: 14px; background: rgba(255,255,255,0.1); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;">
+                <div style="width: 18px; height: 18px; border: 2px solid #fff; border-radius: 50%; border-top-color: var(--primary);"></div>
+            </div>
+            <p style="font-size: 0.65rem; opacity: 0.7; text-transform: uppercase; font-weight: 800; letter-spacing: 1px;">Node Efficiency</p>
+            <h2 style="font-family: 'Space Grotesk'; color: #fff; margin: 8px 0;">99.8%</h2>
+            <div style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; background: rgba(255,255,255,0.1); border-radius: 50px;">
+                <span style="font-size: 0.7rem; color: #fff; font-weight: 700;">Optimal</span>
+            </div>
+        </div>
+
+    </div>
+
+    <h4 style="font-family: 'Space Grotesk'; margin-top: 30px; margin-bottom: 20px;">Top Converting Network Nodes</h4>
+    
+    <div class="stat-card" style="background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding: 15px 0;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: #10B981;"></div> 
+                <span style="font-weight: 700; font-size: 0.85rem;">EU-West Cluster (Meta)</span>
+            </div>
+            <span style="font-weight: 800; color: #10B981; font-size: 0.85rem;">4.2% CVR</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding: 15px 0;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: #F59E0B;"></div> 
+                <span style="font-weight: 700; font-size: 0.85rem;">US-East Node (TikTok)</span>
+            </div>
+            <span style="font-weight: 800; color: #F59E0B; font-size: 0.85rem;">3.8% CVR</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 0;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: #ef4444;"></div> 
+                <span style="font-weight: 700; font-size: 0.85rem;">APAC Region (Display)</span>
+            </div>
+            <span style="font-weight: 800; color: #ef4444; font-size: 0.85rem;">1.2% CVR</span>
+        </div>
+    </div>
+</div>
+
+        <!-- Ad Spend Metrics Module -->
+        <div id="campaigns-section" class="content-section dashboard-content-wrapper" style="display: none; padding-top: 20px;">
+            <h3 style="font-family: 'Space Grotesk'; margin-bottom: 25px; display: flex; align-items: center; gap: 10px;"> Ad Spend Metrics Alerts</h3>
+            <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="stat-card" style="border-left: 4px solid #ef4444;">
+                    <h4 style="color: #ef4444; font-size: 0.8rem; font-weight: 800; margin-bottom: 10px; text-transform: uppercase;">Velocity Warning</h4>
+                    <h2 style="font-family: 'Space Grotesk'; margin-bottom: 5px;">$12.5k / Day</h2>
+                    <p style="color: var(--text-main); font-size: 0.9rem; font-weight: 700;">Account: TechFlow Startups</p>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Algorithm pacing exceeds monthly budget threshold by 14%. Recommend immediate manual capping.</p>
+                </div>
+                <div class="stat-card"  style="border-left: 4px solid #10B981;">
+                    <h4 style="color: #10B981; font-size: 0.8rem; font-weight: 800; margin-bottom: 10px; text-transform: uppercase;">Under-Spend Opportunity</h4>
+                    <h2 style="font-family: 'Space Grotesk'; margin-bottom: 5px;">$4.2k / Day</h2>
+                    <p style="color: var(--text-main); font-size: 0.9rem; font-weight: 700;">Account: Lumina Gear</p>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Aggressive CPC drop detected. Algorithm pacing is 20% below threshold. Recommend injection of $25,000 to maximize returns.</p>
+                </div>
+            </div>
+            
+            <h4 style="font-family: 'Space Grotesk'; margin-top: 40px; margin-bottom: 20px;">Budget Distribution</h4>
+            <div class="stat-card" style="padding: 25px;">
+                <div style="display: flex; gap: 10px; height: 30px; border-radius: 6px; overflow: hidden; margin-bottom: 20px;">
+                    <div style="width: 45%; background: #1877F2;" title="Meta (45%)"></div>
+                    <div style="width: 30%; background: var(--text-main);" title="TikTok (30%)"></div>
+                    <div style="width: 15%; background: #10B981;" title="Programmatic (15%)"></div>
+                    <div style="width: 10%; background: #ef4444;" title="Youtube (10%)"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted);">
+                    <div style="display: flex; align-items: center; gap: 5px;"><div style="width: 10px; height: 10px; background: #1877F2; border-radius: 50%;"></div> Meta (\.1M)</div>
+                    <div style="display: flex; align-items: center; gap: 5px;"><div style="width: 10px; height: 10px; background: var(--text-main); border-radius: 50%;"></div> TikTok (\k)</div>
+                    <div style="display: flex; align-items: center; gap: 5px;"><div style="width: 10px; height: 10px; background: #10B981; border-radius: 50%;"></div> Prog (\k)</div>
+                    <div style="display: flex; align-items: center; gap: 5px;"><div style="width: 10px; height: 10px; background: #ef4444; border-radius: 50%;"></div> YT (\.245M)</div>
+                </div>
+            </div>
+            
+            <h4 style="font-family: 'Space Grotesk'; margin-top: 30px; margin-bottom: 20px;">Monthly Burn Projection</h4>
+            <div class="stat-card" style="padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3 style="font-size: 1.5rem; margin: 0; color: var(--text-main); font-family: 'Space Grotesk';">$3.15M</h3>
+                    <span style="font-size: 0.75rem; background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 4px 8px; border-radius: 4px; font-weight: 800;">+5% OVER BUDGET</span>
+                </div>
+                <div style="height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 10px;">
+                    <div style="height: 100%; width: 105%; background: linear-gradient(90deg, #1877F2, #ef4444);"></div>
+                </div>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin: 0;">Based on current daily velocity of $4.10M across all active portfolios.</p>
+            </div>
+        </div>
+
+        <!-- Creatives Vault Module -->
+      <div id="vault-section" class="content-section dashboard-content-wrapper" style="display: none; padding: 20px;">
+    
+    <div class="dashboard-grid" style="margin-bottom: 30px;">
+        <div class="stat-card" style="background: #fff; border: 1px solid var(--border); padding: 20px; border-radius: 16px;">
+            <p style="font-size: 0.65rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Active Encrypted Nodes</p>
+            <h2 style="font-family: 'Space Grotesk'; margin-top: 5px;">24 / 24</h2>
+        </div>
+        <div class="stat-card" style="background: #fff; border: 1px solid var(--border); padding: 20px; border-radius: 16px;">
+            <p style="font-size: 0.65rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Global Hash Rate</p>
+            <h2 style="font-family: 'Space Grotesk'; margin-top: 5px;">1.4 P/s</h2>
+        </div>
+        <div class="stat-card" style="background: #fff; border: 1px solid var(--border); padding: 20px; border-radius: 16px;">
+            <p style="font-size: 0.65rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Threat Neutralized</p>
+            <h2 style="font-family: 'Space Grotesk'; margin-top: 5px; color: #10B981;">100%</h2>
+        </div>
+        <div class="stat-card" style="background: var(--dark); border: 1px solid var(--dark); padding: 20px; border-radius: 16px; color: #fff;">
+            <p style="font-size: 0.65rem; font-weight: 800; opacity: 0.7; text-transform: uppercase;">Security Level</p>
+            <h2 style="font-family: 'Space Grotesk'; margin-top: 5px; color: white;">TIER IV</h2>
+        </div>
+    </div>
+
+    <div class="stat-card" style="background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 30px; margin-bottom: 30px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;">
+            <h3 style="font-family: 'Space Grotesk'; font-size: 1.1rem;">Cluster Infrastructure Matrix</h3>
+            <div style="display: flex; gap: 10px;">
+                <div style="padding: 4px 12px; background: #f1f5f9; border-radius: 6px; font-size: 0.7rem; font-weight: 700; color: var(--text-muted);">AUTO-RECOVERY: ON</div>
+                <div style="padding: 4px 12px; background: rgba(16, 185, 129, 0.1); border-radius: 6px; font-size: 0.7rem; font-weight: 700; color: #10B981;">HEALTH: OPTIMAL</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                <div style="width: 60px; height: 60px; background: var(--dark); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <div style="width: 20px; height: 20px; border: 2px solid #fff; position: relative;">
+                        <div style="position: absolute; top: -5px; left: 5px; width: 6px; height: 6px; background: var(--primary);"></div>
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-weight: 700; font-size: 0.9rem;">EUROPE-NORTH-01</span>
+                        <span style="font-size: 0.7rem; color: var(--primary); font-weight: 800;">ACTIVE</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 8px;">
+                        <div style="flex: 1; height: 4px; background: var(--primary); border-radius: 2px;"></div>
+                        <div style="flex: 1; height: 4px; background: var(--primary); border-radius: 2px;"></div>
+                        <div style="flex: 1; height: 4px; background: var(--primary); border-radius: 2px;"></div>
+                        <div style="flex: 1; height: 4px; background: #e2e8f0; border-radius: 2px;"></div>
+                    </div>
+                    <p style="font-size: 0.65rem; color: var(--text-muted); margin-top: 8px; font-weight: 700;">IP: 192.168.1.104 • 12ms</p>
+                </div>
+            </div>
+
+            <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                <div style="width: 60px; height: 60px; background: var(--dark); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <div style="width: 24px; height: 4px; background: #fff; position: relative;">
+                        <div style="position: absolute; top: 6px; width: 100%; height: 100%; background: var(--primary); opacity: 0.5;"></div>
+                        <div style="position: absolute; top: -6px; width: 100%; height: 100%; background: var(--primary);"></div>
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-weight: 700; font-size: 0.9rem;">US-EAST-DB</span>
+                        <span style="font-size: 0.7rem; color: var(--primary); font-weight: 800;">SYNCING</span>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 8px;">
+                        <div style="flex: 1; height: 4px; background: var(--primary); border-radius: 2px;"></div>
+                        <div style="flex: 1; height: 4px; background: #e2e8f0; border-radius: 2px;"></div>
+                        <div style="flex: 1; height: 4px; background: #e2e8f0; border-radius: 2px;"></div>
+                        <div style="flex: 1; height: 4px; background: #e2e8f0; border-radius: 2px;"></div>
+                    </div>
+                    <p style="font-size: 0.65rem; color: var(--text-muted); margin-top: 8px; font-weight: 700;">IP: 10.0.0.42 • 48ms</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="stat-card" style="background: #fff; border: 1px solid var(--border); border-radius: 24px; overflow: hidden;">
+            <div style="padding: 20px; border-bottom: 1px solid var(--border); background: #f8fafc;">
+                <h4 style="font-family: 'Space Grotesk'; font-size: 0.9rem;">System Access Log</h4>
+            </div>
+            <div class="metric-table">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.8rem;">
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 15px; font-weight: 700;">Admin_Root</td>
+                        <td style="padding: 15px; color: var(--text-muted);">Decrypted File-X</td>
+                        <td style="padding: 15px; text-align: right; color: #10B981; font-weight: 800;">SUCCESS</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border);">
+                        <td style="padding: 15px; font-weight: 700;">Guest_Viewer</td>
+                        <td style="padding: 15px; color: var(--text-muted);">Attempted Write</td>
+                        <td style="padding: 15px; text-align: right; color: #ef4444; font-weight: 800;">DENIED</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="stat-card" style="background: var(--dark); border-radius: 24px; padding: 25px; color: #fff;">
+            <h4 style="font-family: 'Space Grotesk'; font-size: 0.9rem; margin-bottom: 20px;">Resource Allocation Heatmap</h4>
+            <div style="display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px;">
+                <div style="aspect-ratio: 1; background: #10B981; border-radius: 2px; opacity: 0.5;"></div>
+                <div style="aspect-ratio: 1; background: var(--primary); border-radius: 2px;"></div>
+                <div style="aspect-ratio: 1; background: #10B981; border-radius: 2px; opacity: 0.9;"></div>
+                <div style="aspect-ratio: 1; background: #ef4444; border-radius: 2px;"></div>
+                <div style="aspect-ratio: 1; background: #10B981; border-radius: 2px; opacity: 0.4;"></div>
+                <div style="aspect-ratio: 1; background: #10B981; border-radius: 2px; opacity: 0.8;"></div>
+                <div style="aspect-ratio: 1; background: #10B981; border-radius: 2px; opacity: 0.6;"></div>
+                <div style="aspect-ratio: 1; background: #10B981; border-radius: 2px; opacity: 0.2;"></div>
+                <div style="aspect-ratio: 1; background: #10B981; border-radius: 2px; opacity: 0.5;"></div>
+                <div style="aspect-ratio: 1; background: #10B981; border-radius: 2px; opacity: 0.3;"></div>
+            </div>
+            <p style="font-size: 0.65rem; margin-top: 15px; opacity: 0.6;">Visual represents core temperature and data throughput.</p>
+        </div>
+    </div>
+</div>
+
+        <!-- API Connections Module -->
+        <div id="settings-section" class="content-section dashboard-content-wrapper" style="display: none; padding-top: 20px; padding-bottom: 50px;">
+            <h3 style="font-family: 'Space Grotesk'; margin-bottom: 25px; display: flex; align-items: center; gap: 10px;"> API Connection Infrastructure</h3>
+            <div class="stat-card">
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 8px;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            
+                            <div>
+                                <h4 style="font-size: 0.95rem; margin-bottom: 2px;">Snowflake Data Warehouse</h4>
+                                <p style="font-size: 0.75rem; color: var(--text-muted);">Syncing all neural clusters and historical ad accounts.</p>
+                            </div>
+                        </div>
+                        <span style="font-size: 0.75rem; background: rgba(16, 185, 129, 0.1); color: #10B981; padding: 4px 8px; border-radius: 4px; font-weight: 800;">AUTH SUCCESS - V.2.14</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 8px;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            
+                            <div>
+                                <h4 style="font-size: 0.95rem; margin-bottom: 2px;">Salesforce Enterprise Auth</h4>
+                                <p style="font-size: 0.75rem; color: var(--text-muted);">Fetching globally mapped LTV revenue queries.</p>
+                            </div>
+                        </div>
+                        <span style="font-size: 0.75rem; background: rgba(16, 185, 129, 0.1); color: #10B981; padding: 4px 8px; border-radius: 4px; font-weight: 800;">AUTH SUCCESS - SECURE</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(255,255,255,0.02); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            
+                            <div>
+                                <h4 style="font-size: 0.95rem; margin-bottom: 2px;">Stripe API Billing Gateway</h4>
+                                <p style="font-size: 0.75rem; color: var(--text-muted);">Agency-wide auto-billing and ad-spend collection.</p>
+                            </div>
+                        </div>
+                        <span style="font-size: 0.75rem; background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 4px 8px; border-radius: 4px; font-weight: 800;">TOKEN EXPIRED</span>
+                    </div>
+                </div>
+            </div>
+            
+            <h4 style="font-family: 'Space Grotesk'; margin-top: 40px; margin-bottom: 20px;">Webhook Event Timeline</h4>
+            <div style="font-family: monospace; font-size: 0.85rem; background: #111; padding: 15px; border-radius: 8px; overflow-x: auto; color: #10B981;">
+                <div style="margin-bottom: 8px;">[14:22:15] <span style="color:#1877F2;">Salesforce</span> <span style="color:#fff;">POST /api/v2/opportunities</span> - <span style="color:#10B981;">201 Created</span></div>
+                <div style="margin-bottom: 8px;">[14:18:41] <span style="color:var(--primary);">Snowflake</span> <span style="color:#fff;">SYNC /warehouse/hourly</span> - <span style="color:#10B981;">200 OK (550ms)</span></div>
+                <div style="margin-bottom: 8px;">[14:15:03] <span style="color:#ef4444;">Stripe</span> <span style="color:#fff;">GET /invoices/pending</span> - <span style="color:#ef4444;">401 Unauthorized</span></div>
+                <div style="margin-bottom: 8px;">[13:59:22] <span style="color:#1877F2;">Salesforce</span> <span style="color:#fff;">PATCH /api/v2/leads</span> - <span style="color:#10B981;">200 OK</span></div>
+                <div>[13:45:00] <span style="color:var(--primary);">System</span> <span style="color:#fff;">CRON /cache/flush</span> - <span style="color:#10B981;">200 OK</span></div>
+            </div>
+            
+            <h4 style="font-family: 'Space Grotesk'; margin-top: 30px; margin-bottom: 20px;">Core Infrastructure Health</h4>
+            <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="stat-card" style="padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">API Latency Avg</p>
+                        <h3 style="font-family: 'Space Grotesk'; margin: 5px 0;">42ms</h3>
+                    </div>
+                    
+                </div>
+                <div class="stat-card"  style="padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Database Load</p>
+                        <h3 style="font-family: 'Space Grotesk'; margin: 5px 0;">18%</h3>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Tab Switching Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.sidebar-menu a[data-section]');
+            const sections = document.querySelectorAll('.content-section');
+            const consoleTitle = document.querySelector('.console-title');
+
+            // Force initial section visibility
+            const initialSection = document.getElementById('dashboard-section');
+            if (initialSection) {
+                initialSection.style.display = 'block';
+                initialSection.classList.add('active-visible');
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    // Sync console title with tab text for maximum clarity
+                    if (consoleTitle) {
+                        const tabSpan = tab.querySelector('span');
+                        if (tabSpan) consoleTitle.innerText = tabSpan.innerText;
+                    }
+
+                    sections.forEach(sec => {
+                        sec.style.display = 'none';
+                        sec.classList.remove('active-visible');
+                    });
+
+                    const targetId = tab.getAttribute('data-section') + '-section';
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.style.display = 'block';
+                        targetSection.classList.add('active-visible');
+                        
+                        // Force AOS refresh if available
+                        if (typeof AOS !== 'undefined') {
+                            AOS.refresh();
+                        }
+                    }
+
+                    if (window.innerWidth <= 1024) {
+                        const sidebar = document.getElementById('sidebar');
+                        if (sidebar) sidebar.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        if(menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                document.getElementById('sidebar').classList.toggle('active');
+            });
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+
+
+

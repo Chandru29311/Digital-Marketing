@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Portal | DigiPulse Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Dashboard-specific tweaks */
+        .metric-table th, .metric-table td { padding: 12px 10px; font-size: 0.85rem;}
+        
+        /* Forced Visibility for Dashboard Content */
+        /* Eliminates any 'blank void' issues by bypassing animation blockers */
+        .content-section { opacity: 1 !important; visibility: visible !important; display: none; min-height: 80vh; }
+        .content-section.active-visible { display: block !important; }
+        .stat-card, .alert-card, .dashboard-grid { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+
+        /* Dashboard Scale adjustments for breakpoints */
+        @media (max-width: 1024px) {
+            .stat-card h2 { font-size: 1.8rem; }
+        }
+        @media (max-width: 425px) {
+            .stat-card h3 { font-size: 1.2rem !important; }
+            .dashboard-header-sticky { padding: 15px 10px; margin-bottom: 20px;}
+        }
+    </style>
+    <link rel="icon" type="image/webp" href="assets/stackly logo RED.webp">
+</head>
+<body style="background: var(--dashboard-bg);">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-logo">
+            <img src="assets/stackly logo RED.webp" alt="Stackly Logo">
+        </a>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active" data-section="dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> <span>Brand Console</span></a></li>
+            <li><a href="#" data-section="creatives"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg> <span>Ad Creatives</span></a></li>
+            <li><a href="#" data-section="leads"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg> <span>Lead Velocity</span></a></li>
+            <li><a href="#" data-section="billing"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg> <span>Campaign Budget</span></a></li>
+
+        </ul>
+        <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05);">
+            <a href="index.html" class="logout-link" style="color: #ef4444;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> <span>Terminate Session</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="dashboard-header-sticky">
+            <div class="dashboard-header-content">
+                <div class="console-title">Brand Console</div>
+                <div class="user-block">
+                    <div class="user-info hide-mobile" style="text-align: right;">
+                        <div class="user-name" id="userEmailDisplay">client@brand.com</div>
+                        <div class="user-role">GROWTH PARTNER</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <div id="dashboard-section" class="content-section dashboard-content-wrapper active-visible">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p style="color: var(--text-muted); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Monthly Media Spend</p>
+                    <h2 style="font-family: 'Space Grotesk'; color: var(--dark); margin-bottom: 10px;">$42,850</h2>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px;">
+                        <span>Allocated: $50,000</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div>
+                </div>
+                <div class="stat-card">
+                    <p style="color: var(--text-muted); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Active Campaign CTR</p>
+                    <h2 style="font-family: 'Space Grotesk'; color: var(--dark); margin-bottom: 10px;">4.8%</h2>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px;">
+                        <span>Versus Industry Avg</span>
+                        <span style="color: #10B981;">+2.1%</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 90%; background: #10B981;"></div></div>
+                </div>
+                <div class="stat-card">
+                    <p style="color: var(--text-muted); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px;">Current CPA</p>
+                    <h2 style="font-family: 'Space Grotesk'; color: var(--dark); margin-bottom: 10px;">$18.25</h2>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px;">
+                        <span>Target Goal: $20.00</span>
+                        <span style="color: var(--primary); font-weight: 700;">ON TRACK</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 91%;"></div></div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid" style="grid-template-columns: 2fr 1fr; margin-bottom: 40px;">
+                <div class="stat-card">
+    <h3 style="font-family: 'Space Grotesk'; margin-bottom: 25px;">Resource Distribution</h3>
+    <div style="border-radius: 12px; border: 1px solid var(--border); padding: 20px; aspect-ratio: 16/9; display: flex; flex-direction: column; justify-content: center; gap: 20px;">
+        <div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 8px;">
+                <span style="font-weight: 700;">Production Instances</span>
+                <span style="color: var(--text-muted);">64%</span>
+            </div>
+            <div style="height: 4px; background: #f1f1f1; border-radius: 10px;"><div style="width: 64%; height: 100%; background: var(--dark); border-radius: 10px;"></div></div>
+        </div>
+        <div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 8px;">
+                <span style="font-weight: 700;">Development/QA</span>
+                <span style="color: var(--text-muted);">22%</span>
+            </div>
+            <div style="height: 4px; background: #f1f1f1; border-radius: 10px;"><div style="width: 22%; height: 100%; background: var(--primary); border-radius: 10px;"></div></div>
+        </div>
+        <div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 8px;">
+                <span style="font-weight: 700;">Backup redundancy</span>
+                <span style="color: var(--text-muted);">14%</span>
+            </div>
+            <div style="height: 4px; background: #f1f1f1; border-radius: 10px;"><div style="width: 14%; height: 100%; background: #10B981; border-radius: 10px;"></div></div>
+        </div>
+    </div>
+</div>
+                <div>
+                    <h3 style="font-family: 'Space Grotesk'; margin-bottom: 25px;">Algorithmic Insights</h3>
+                    <div class="alert-card">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-size: 0.7rem; font-weight: 800; color: #10B981;">WINNING CREATIVE</span>
+                            <span style="font-size: 0.7rem; color: var(--text-muted);">2h ago</span>
+                        </div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">"UGC Hook #3" scaling aggressively.</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 5px;">Algorithm detects 40% higher retention in first 3 seconds compared to control.</p>
+                    </div>
+                    <div class="alert-card" style="background: rgba(14, 165, 233, 0.05); border-color: rgba(14, 165, 233, 0.1);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-size: 0.7rem; font-weight: 800; color: var(--primary);">SYSTEM ACTION</span>
+                            <span style="font-size: 0.7rem; color: var(--text-muted);">4h ago</span>
+                        </div>
+                        <p style="font-size: 0.85rem; font-weight: 700; color: var(--text-main);">Budgets automatically shifted.</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 5px;">A/B test concluded. Resources moved from Instagram Stories to TikTok In-Feed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <h3 style="font-family: 'Space Grotesk'; margin-bottom: 25px;">Live Ad Sets</h3>
+                            <div class="table-container">
+                                <table class="metric-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Ad Objective</th>
+                                            <th>Platform</th>
+                                            <th>CPA</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td style="font-weight: 700;">Purchase (Lookalike 1%)</td>
+                                            <td> Meta</td>
+                                            <td style="color: #10B981; font-weight: 800;">$16.20</td>
+                                            <td><span style="padding: 4px 10px; background: rgba(16, 185, 129, 0.1); color: #10B981; border-radius: 20px; font-size: 0.7rem; font-weight: 700;">ACTIVE</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-weight: 700;">Retargeting (Add to Cart)</td>
+                                            <td> Programmatic</td>
+                                            <td style="color: #10B981; font-weight: 800;">$9.50</td>
+                                            <td><span style="padding: 4px 10px; background: rgba(16, 185, 129, 0.1); color: #10B981; border-radius: 20px; font-size: 0.7rem; font-weight: 700;">ACTIVE</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-weight: 700;">Brand Awareness (UGC)</td>
+                                            <td><span style="font-weight:700;">TikTok</span></td>
+                                            <td style="color: #ef4444; font-weight: 800;">--</td>
+                                            <td><span style="padding: 4px 10px; background: rgba(239, 68, 68, 0.1); color: #ef4444; border-radius: 20px; font-size: 0.7rem; font-weight: 700;">LEARNING</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+            </div>
+
+        </div>
+
+        <div id="creatives-section" class="content-section dashboard-content-wrapper" style="padding: 40px 20px; background: var(--dashboard-bg); color: var(--text-main); font-family: 'Plus Jakarta Sans', sans-serif;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 35px; padding-bottom: 20px; border-bottom: 2px solid var(--border);">
+        <div>
+            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.8rem; color: var(--dark); margin: 0; font-weight: 800;">Creative Performance Metrics</h3>
+            <p style="color: var(--text-muted); margin-top: 5px; font-size: 0.95rem;">Granular data breakdown of active marketing assets.</p>
+        </div>
+        <div style="background: var(--white); padding: 10px 20px; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-sm);">
+            <span style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700;">Account ROAS</span>
+            <div style="font-size: 1.4rem; font-weight: 800; color: var(--primary);">4.12x</div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 40px;">
+        
+        <div class="stat-card" style="background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 24px; transition: var(--transition); box-shadow: var(--shadow-sm);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Meta Ads / UGC-01</span>
+                <span style="font-size: 0.7rem; background: rgba(16, 185, 129, 0.1); color: #10B981; padding: 4px 8px; border-radius: 4px; font-weight: 800;">ACTIVE</span>
+            </div>
+            <h4 style="font-size: 1.1rem; color: var(--dark); margin-bottom: 15px; font-weight: 700;">Founders Story Video</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">CTR (All)</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--primary);">4.82%</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">Purchase ROAS</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--dark);">5.1x</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">Conv. Rate</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--dark);">3.2%</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">Spend (YTD)</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--dark);">$12.4k</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card" style="background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 24px; transition: var(--transition); box-shadow: var(--shadow-sm);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Google / Search-RT</span>
+                <span style="font-size: 0.7rem; background: rgba(222, 31, 38, 0.1); color: var(--primary); padding: 4px 8px; border-radius: 4px; font-weight: 800;">CRITICAL</span>
+            </div>
+            <h4 style="font-size: 1.1rem; color: var(--dark); margin-bottom: 15px; font-weight: 700;">Dynamic Retargeting B</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">CTR (All)</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--primary);">12.4%</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">CPC (Avg)</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--dark);">$0.42</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">Hook Rate</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--dark);">N/A</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">Hold Rate</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--dark);">18%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stat-card" style="background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 24px; transition: var(--transition); box-shadow: var(--shadow-sm);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">TikTok / TOF-04</span>
+                <span style="font-size: 0.7rem; background: rgba(113, 113, 122, 0.1); color: var(--text-muted); padding: 4px 8px; border-radius: 4px; font-weight: 800;">PAUSED</span>
+            </div>
+            <h4 style="font-size: 1.1rem; color: var(--dark); margin-bottom: 15px; font-weight: 700;">Unboxing Aesthetic</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">CTR (All)</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--primary);">0.85%</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">ROAS</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--dark);">1.2x</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">Cost/Conv.</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--dark);">$48.00</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.75rem; color: var(--text-dim);">CPM</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--dark);">$14.20</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: var(--white); border-radius: 20px; border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow-md);">
+        <div style="padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+            <h4 style="margin: 0; font-family: 'Space Grotesk'; font-weight: 700;">Channel Attribution Overview</h4>
+            <a href="404.html" style="font-size: 0.8rem; color: var(--primary); font-weight: 700; cursor: pointer;">Export CSV <i class="fa-solid fa-download"></i></a>
+        </div>
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead style="background: var(--light-bg); color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase;">
+                <tr>
+                    <th style="padding: 15px 20px;">Platform</th>
+                    <th style="padding: 15px 20px;">Monthly Budget</th>
+                    <th style="padding: 15px 20px;">Impressions</th>
+                    <th style="padding: 15px 20px;">Conversions</th>
+                    <th style="padding: 15px 20px;">Efficiency</th>
+                </tr>
+            </thead>
+            <tbody style="font-size: 0.9rem; color: var(--text-main);">
+                <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 15px 20px; font-weight: 700;">Meta (Facebook/IG)</td>
+                    <td style="padding: 15px 20px;">$25,400.00</td>
+                    <td style="padding: 15px 20px;">1.2M</td>
+                    <td style="padding: 15px 20px;">842</td>
+                    <td style="padding: 15px 20px;"><span style="color: #10B981; font-weight: 700;">+12% vs LW</span></td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 15px 20px; font-weight: 700;">Google Search Ads</td>
+                    <td style="padding: 15px 20px;">$18,200.00</td>
+                    <td style="padding: 15px 20px;">450k</td>
+                    <td style="padding: 15px 20px;">1,205</td>
+                    <td style="padding: 15px 20px;"><span style="color: #10B981; font-weight: 700;">+4.2% vs LW</span></td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px 20px; font-weight: 700;">TikTok Spark Ads</td>
+                    <td style="padding: 15px 20px;">$8,500.00</td>
+                    <td style="padding: 15px 20px;">890k</td>
+                    <td style="padding: 15px 20px;">124</td>
+                    <td style="padding: 15px 20px;"><span style="color: var(--primary); font-weight: 700;">-8.5% vs LW</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+        <!-- Lead Velocity Module -->
+        <div id="leads-section" class="content-section dashboard-content-wrapper" style="padding: 40px 20px; background: var(--dashboard-bg); font-family: 'Plus Jakarta Sans', sans-serif;">
+    
+    <h3 style="font-family: 'Space Grotesk'; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; color: var(--dark);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> 
+        Lead Velocity & Pipeline Health
+    </h3>
+
+    <div class="dashboard-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+        
+        <div class="stat-card" style="background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 25px; box-shadow: var(--shadow-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <div>
+                    <h4 style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">Real-Time Pipeline Intake</h4>
+                    <h2 style="font-family: 'Space Grotesk'; font-size: 2.8rem; color: var(--dark); margin: 5px 0; font-weight: 800;">84 <span style="font-size: 1rem; color: var(--text-muted); font-weight: 400;">LEADS / HOUR</span></h2>
+                </div>
+                <div style="text-align: right;">
+                    <span style="font-size: 0.75rem; background: rgba(16, 185, 129, 0.1); color: #10B981; padding: 6px 12px; border-radius: 20px; font-weight: 800; border: 1px solid rgba(16, 185, 129, 0.2);">
+                        <i class="fa-solid fa-bolt"></i> +22% VELOCITY
+                    </span>
+                </div>
+            </div>
+
+            <div style="height: 180px; width: 100%; background: var(--dark); border-radius: 12px; margin-bottom: 25px; position: relative; overflow: hidden; display: flex; align-items: flex-end; gap: 8px; padding: 15px;">
+                <div style="height: 40%; width: 100%; background: rgba(222, 31, 38, 0.2); border-radius: 4px;"></div>
+                <div style="height: 65%; width: 100%; background: rgba(222, 31, 38, 0.2); border-radius: 4px;"></div>
+                <div style="height: 50%; width: 100%; background: rgba(222, 31, 38, 0.2); border-radius: 4px;"></div>
+                <div style="height: 90%; width: 100%; background: var(--primary-gradient); border-radius: 4px; box-shadow: 0 0 15px var(--primary);"></div>
+                <div style="height: 75%; width: 100%; background: rgba(222, 31, 38, 0.2); border-radius: 4px;"></div>
+                <div style="height: 45%; width: 100%; background: rgba(222, 31, 38, 0.2); border-radius: 4px;"></div>
+                <div style="height: 60%; width: 100%; background: rgba(222, 31, 38, 0.2); border-radius: 4px;"></div>
+                <div style="position: absolute; top: 15px; left: 15px; color: #fff; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.6;">Velocity Matrix: Inflow Signal</div>
+            </div>
+
+            <div style="height: 8px; width: 100%; background: var(--light-bg); border-radius: 10px; border: 1px solid var(--border); overflow: hidden;">
+                <div style="width: 84%; height: 100%; background: var(--primary-gradient);"></div>
+            </div>
+            <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 10px; font-weight: 600;">System Capacity: 84% utilized</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="stat-card" style="background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: var(--shadow-sm);">
+                <h4 style="font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; margin-bottom: 20px; font-weight: 700;">Lead Intent Distribution</h4>
+                <div style="display: flex; gap: 4px; height: 35px; border-radius: 8px; overflow: hidden; margin-bottom: 20px; border: 1px solid var(--border);">
+                    <div style="width: 65%; background: var(--primary);" title="High Intent"></div>
+                    <div style="width: 25%; background: var(--secondary);" title="Medium Intent"></div>
+                    <div style="width: 10%; background: var(--dark-alt);" title="Low Intent"></div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600;">
+                        <span style="color: var(--text-muted);">High Intent (SQL)</span>
+                        <span style="color: var(--primary);">65%</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600;">
+                        <span style="color: var(--text-muted);">Nurture Track (MQL)</span>
+                        <span style="color: var(--dark);">25%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-card" style="background: var(--dark); border-radius: 20px; padding: 20px; color: #fff; border: 1px solid var(--primary);">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                    <div style="width: 8px; height: 8px; background: #10B981; border-radius: 50%; box-shadow: 0 0 10px #10B981;"></div>
+                    <h4 style="font-size: 0.75rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin: 0;">Sync Status: Live</h4>
+                </div>
+                <p style="font-size: 0.85rem; color: #eee; margin: 0; font-weight: 500;">CRM Webhook Active</p>
+                <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 8px;">Latency: 4ms | Last sync: 12s ago</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="stat-card" style="margin-top: 30px; background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 25px; box-shadow: var(--shadow-sm);">
+        <h4 style="font-family: 'Space Grotesk'; font-size: 1.1rem; margin-bottom: 25px; color: var(--dark); font-weight: 800;">Neural Quality Score Matrix</h4>
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead style="border-bottom: 2px solid var(--border);">
+                    <tr>
+                        <th style="padding: 15px 10px; font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">Lead Entry ID</th>
+                        <th style="padding: 15px 10px; font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">Inflow Source</th>
+                        <th style="padding: 15px 10px; font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">Neural Match Score</th>
+                        <th style="padding: 15px 10px; font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase;">Routing Destination</th>
+                    </tr>
+                </thead>
+                <tbody style="font-size: 0.9rem;">
+                    <tr style="border-bottom: 1px solid var(--light-bg);">
+                        <td style="padding: 20px 10px; font-family: monospace; color: var(--primary); font-weight: 700;">#LP-8842</td>
+                        <td style="padding: 20px 10px; font-weight: 600; color: var(--dark);">TikTok In-Feed Alpha</td>
+                        <td style="padding: 20px 10px;">
+                            <span style="color: #10B981; font-weight: 800;">98.2 / 100</span>
+                        </td>
+                        <td style="padding: 20px 10px;">
+                            <span style="background: rgba(16, 185, 129, 0.1); color: #10B981; padding: 5px 12px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; border: 1px solid rgba(16, 185, 129, 0.2);">INSTANT SALES ROUTE</span>
+                        </td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--light-bg);">
+                        <td style="padding: 20px 10px; font-family: monospace; color: var(--primary); font-weight: 700;">#LP-8841</td>
+                        <td style="padding: 20px 10px; font-weight: 600; color: var(--dark);">Meta Retargeting Hub</td>
+                        <td style="padding: 20px 10px;">
+                            <span style="color: #10B981; font-weight: 800;">91.5 / 100</span>
+                        </td>
+                        <td style="padding: 20px 10px;">
+                            <span style="background: rgba(16, 185, 129, 0.1); color: #10B981; padding: 5px 12px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; border: 1px solid rgba(16, 185, 129, 0.2);">INSTANT SALES ROUTE</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 20px 10px; font-family: monospace; color: var(--primary); font-weight: 700;">#LP-8840</td>
+                        <td style="padding: 20px 10px; font-weight: 600; color: var(--dark);">Google Search LBO</td>
+                        <td style="padding: 20px 10px;">
+                            <span style="color: #F59E0B; font-weight: 800;">74.8 / 100</span>
+                        </td>
+                        <td style="padding: 20px 10px;">
+                            <span style="background: rgba(245, 158, 11, 0.1); color: #F59E0B; padding: 5px 12px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; border: 1px solid rgba(245, 158, 11, 0.2);">NEURAL NURTURE QUEUE</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+        <!-- Campaign Budget Module -->
+       <div id="billing-section" class="content-section dashboard-content-wrapper" style="padding: 40px 20px; background: var(--dashboard-bg); font-family: 'Plus Jakarta Sans', sans-serif;">
+    
+    <h3 style="font-family: 'Space Grotesk'; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; color: var(--dark);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg> 
+        Campaign Budget Architecture
+    </h3>
+
+    <div class="dashboard-grid" style="display: grid; grid-template-columns: 1.2fr 2fr; gap: 24px;">
+        
+        <div class="stat-card" style="background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 30px; display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 400px; box-shadow: var(--shadow-sm);">
+            <div style="width: 220px; height: 220px; border-radius: 50%; background: conic-gradient(var(--primary) 0% 65%, var(--secondary) 65% 85%, var(--dark) 85% 100%); display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 25px; box-shadow: var(--shadow-md);">
+                <div style="width: 170px; height: 170px; background: var(--white); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                    <span style="font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; font-weight: 800; letter-spacing: 1px;">Total Active</span>
+                    <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; margin: 0; font-weight: 800; color: var(--dark);">$114,850</h2>
+                </div>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 800; letter-spacing: 1px;">Managed Ad Liquidity</p>
+            <div style="display: flex; gap: 15px; margin-top: 15px;">
+                <div style="display: flex; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 700;"><span style="width: 8px; height: 8px; background: var(--primary); border-radius: 2px;"></span> Scale</div>
+                <div style="display: flex; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 700;"><span style="width: 8px; height: 8px; background: var(--secondary); border-radius: 2px;"></span> Test</div>
+                <div style="display: flex; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 700;"><span style="width: 8px; height: 8px; background: var(--dark); border-radius: 2px;"></span> Reserve</div>
+            </div>
+        </div>
+
+        <div class="stat-card" style="background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 30px; box-shadow: var(--shadow-sm);">
+            <h4 style="font-family: 'Space Grotesk'; margin-bottom: 30px; color: var(--dark); font-weight: 800; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;">Platform Allocation Velocity</h4>
+            
+            <div style="margin-bottom: 25px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 10px; font-weight: 700;">
+                    <span style="color: var(--dark);">TikTok Algorithm Hub</span>
+                    <span style="color: var(--primary);">$68,400</span>
+                </div>
+                <div style="height: 10px; width: 100%; background: var(--light-bg); border-radius: 20px; border: 1px solid var(--border); overflow: hidden;">
+                    <div style="width: 65%; height: 100%; background: var(--primary-gradient);"></div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 10px; font-weight: 700;">
+                    <span style="color: var(--dark);">Meta API Business</span>
+                    <span style="color: var(--secondary);">$31,250</span>
+                </div>
+                <div style="height: 10px; width: 100%; background: var(--light-bg); border-radius: 20px; border: 1px solid var(--border); overflow: hidden;">
+                    <div style="width: 35%; height: 100%; background: var(--secondary);"></div>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 10px; font-weight: 700;">
+                    <span style="color: var(--dark);">Google Programmatic</span>
+                    <span style="color: var(--dark-alt);">$15,200</span>
+                </div>
+                <div style="height: 10px; width: 100%; background: var(--light-bg); border-radius: 20px; border: 1px solid var(--border); overflow: hidden;">
+                    <div style="width: 15%; height: 100%; background: var(--dark);"></div>
+                </div>
+            </div>
+
+            <div style="padding: 20px; background: var(--dark); border-radius: 12px; margin-top: 35px; border-left: 5px solid var(--primary); display: flex; align-items: flex-start; gap: 15px;">
+                <i class="fa-solid fa-microchip" style="color: var(--primary); margin-top: 4px;"></i>
+                <div>
+                    <p style="font-size: 0.85rem; font-weight: 700; color: #fff; margin-bottom: 4px;">Efficiency Insights (ROAS: 4.8x)</p>
+                    <p style="font-size: 0.75rem; color: var(--text-dim); line-height: 1.5; margin: 0;">System detected <span style="color: var(--accent);">12.4% yield leakage</span> in Meta retargeting nodes. Re-routing capital to TikTok Top-of-Funnel expansion.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px;">
+        <div class="stat-card" style="background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 25px; text-align: center;">
+            <p style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 800; margin-bottom: 12px;">Return on Investment</p>
+            <h2 style="font-family: 'Space Grotesk'; font-size: 2.8rem; color: #10B981; font-weight: 800; margin: 0;">4.8x</h2>
+            <div style="font-size: 0.7rem; color: #10B981; margin-top: 8px; font-weight: 700; background: rgba(16, 185, 129, 0.1); display: inline-block; padding: 2px 8px; border-radius: 4px;">INSTITUTIONAL PEAK</div>
+        </div>
+        
+        <div class="stat-card" style="background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 25px; text-align: center;">
+            <p style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 800; margin-bottom: 12px;">Cost Per Conversion</p>
+            <h2 style="font-family: 'Space Grotesk'; font-size: 2.8rem; color: var(--dark); font-weight: 800; margin: 0;">$42.15</h2>
+            <div style="font-size: 0.7rem; color: #10B981; margin-top: 8px; font-weight: 700;">-18.4% FROM PREVIOUS MONTH</div>
+        </div>
+
+        <div class="stat-card" style="background: var(--dark); border-radius: 20px; padding: 25px; text-align: center; color: #fff;">
+            <p style="font-size: 0.75rem; color: var(--text-dim); text-transform: uppercase; font-weight: 800; margin-bottom: 12px;">Available Reserve</p>
+            <h2 style="font-family: 'Space Grotesk'; font-size: 2.8rem; color: var(--primary); font-weight: 800; margin: 0;">$12k</h2>
+            <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 8px;">Auto-Replenish: 14 Days Remaining</p>
+        </div>
+    </div>
+
+    <div style="margin-top: 30px; background: var(--white); border-radius: 20px; border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow-sm);">
+        <div style="padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+            <h4 style="margin: 0; font-family: 'Space Grotesk'; font-weight: 800; color: var(--dark); font-size: 0.9rem; text-transform: uppercase;">Recent Capital Movements</h4>
+            <a href="404.html" style="font-size: 0.75rem; color: var(--primary); font-weight: 700;">View Ledger <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div style="padding: 10px 20px;">
+            <div style="display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid var(--light-bg); align-items: center;">
+                <div>
+                    <div style="font-size: 0.85rem; font-weight: 700; color: var(--dark);">Budget Injection - Q2 Scaling</div>
+                    <div style="font-size: 0.7rem; color: var(--text-dim);">Processed via Corporate Wire • April 08</div>
+                </div>
+                <div style="color: #10B981; font-weight: 800; font-size: 0.9rem;">+$45,000.00</div>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 15px 0; align-items: center;">
+                <div>
+                    <div style="font-size: 0.85rem; font-weight: 700; color: var(--dark);">Platform Tax Adjustment</div>
+                    <div style="font-size: 0.7rem; color: var(--text-dim);">Automated Rebalancing • April 02</div>
+                </div>
+                <div style="color: var(--primary); font-weight: 800; font-size: 0.9rem;">-$1,420.00</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!-- Tracking Pixels Module -->
+      
+    </main>
+
+    <!-- Tab Switching Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.sidebar-menu a[data-section]');
+            const sections = document.querySelectorAll('.content-section');
+            const consoleTitle = document.querySelector('.console-title');
+
+            // Force initial section visibility
+            const initialSection = document.getElementById('dashboard-section');
+            if (initialSection) {
+                initialSection.style.display = 'block';
+                initialSection.classList.add('active-visible');
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+
+                    // Sync console title with tab text for maximum clarity
+                    if (consoleTitle) {
+                        const tabSpan = tab.querySelector('span');
+                        if (tabSpan) consoleTitle.innerText = tabSpan.innerText;
+                    }
+
+                    sections.forEach(sec => {
+                        sec.style.display = 'none';
+                        sec.classList.remove('active-visible');
+                    });
+
+                    const targetId = tab.getAttribute('data-section') + '-section';
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.style.display = 'block';
+                        targetSection.classList.add('active-visible');
+                        
+                        // Force AOS refresh if available
+                        if (typeof AOS !== 'undefined') {
+                            AOS.refresh();
+                        }
+                    }
+
+                    if (window.innerWidth <= 1024) {
+                        const sidebar = document.getElementById('sidebar');
+                        if (sidebar) sidebar.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        if(menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                document.getElementById('sidebar').classList.toggle('active');
+            });
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+
+
+

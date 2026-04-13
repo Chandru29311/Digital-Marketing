@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DigiPulse | AI-Driven Omni-Channel Marketing</title>
+    <meta name="description" content="DigiPulse utilizes AI and big data to dominate social platforms, scale user acquisition, and drastically reduce CPA for forward-thinking brands." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <link rel="icon" type="image/webp" href="assets/stackly logo RED.webp">
+    <style>
+        .team-card {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+        .team-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .team-image-container {
+            overflow: hidden;
+            height: 320px;
+        }
+        .team-image {
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .team-card:hover .team-image {
+            transform: scale(1.1);
+        }
+        .glow-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+        .glow-card:hover {
+            transform: scale(1.04);
+            border-color: var(--primary) !important;
+            background: var(--white) !important;
+            box-shadow: 0 0 30px rgba(222, 31, 38, 0.15) !important;
+        }
+        .flip-card {
+            perspective: 1000px;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover {
+            transform: rotateY(10deg) rotateX(5deg);
+            background: var(--light-bg) !important;
+            border-color: var(--primary) !important;
+        }
+        @media (max-width: 450px) {
+            .algo-matrix-grid {
+                grid-template-columns: 1fr !important;
+                gap: 40px !important;
+            }
+            .algo-matrix-grid h2 {
+                font-size: 2.2rem !important;
+                line-height: 1.2 !important;
+            }
+            .algo-matrix-grid p {
+                font-size: 1rem !important;
+                line-height: 1.6 !important;
+                margin-bottom: 30px !important;
+            }
+            .algo-matrix-card-content {
+                padding: 20px !important;
+            }
+            .roi-stat-box {
+                bottom: 15px !important;
+                right: 15px !important;
+                padding: 10px 15px !important;
+            }
+            .roi-stat-box h2 {
+                font-size: 1.2rem !important;
+            }
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-33.33%); }
+        }
+        .marquee-wrapper {
+            overflow: hidden;
+            width: 100%;
+            padding: 20px 0;
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .marquee-content {
+            display: flex;
+            gap: 80px;
+            animation: marquee 20s linear infinite;
+            width: max-content;
+        }
+    </style>
+</head>
+
+  <body>
+    <!-- Preloader -->
+    <div class="bankio-loader">
+      <div class="bankio-loader-text">DIGIPULSE AI</div>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="assets/stackly logo RED.webp" alt="Stackly Logo" style="height: 100px; vertical-align: middle;" />
+        </a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="nav-mobile-only"><a href="login.html">Login</a></li>
+          </ul>
+        </nav>
+        <div class="header-btns">
+          <a href="login.html" class="btn btn-primary">Login</a>
+        </div>
+        <button id="navToggle" class="nav-toggle">☰</button>
+      </div>
+    </header>
+
+    <!-- Hero Section: Omni-Channel AI Focus -->
+    <section class="hero-section" style="position: relative;">
+      <video src="assets/marketing.mp4" class="hero-video" autoplay loop muted playsinline style="object-fit:cover; pointer-events:none; position:absolute; inset:0; width:100%; height:100%;"></video>
+      <div class="hero-overlay"></div>
+      <div class="container text-center">
+        <!-- <div class="badge-elite" data-aos="fade-down">#1 AI-Marketing Apparatus 2026</div> -->
+        <h1 data-aos="fade-up" data-aos-duration="1000">
+          Dominate Your Market <br /><span class="gradient-text">Through Data Intelligence</span>
+        </h1>
+        <p data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000" class="hero-description">
+          Supercharge your brand visibility. We harness advanced AI models to architect viral campaigns, execute precision omni-channel media buying, and drop your Cost Per Acquisition to zero.
+        </p>
+        
+        <!-- Audit Lead-Gen Form Cluster -->
+        <form action="404.html" class="reveal audit-form-cluster" data-aos="fade-up" data-aos-delay="400">
+            <input type="url" placeholder="Drop your Social or Business URL" required>
+            <button type="submit" class="btn btn-primary">Generate Strategy </button>
+        </form>
+        <p style="margin-top: 20px; font-size: 0.85rem; color: var(--text-muted); opacity: 0.7;">* AI-powered landscape audit ready in precisely 45 seconds.</p>
+      </div>
+    </section>
+
+    <!-- Success Metrics Section -->
+    <section class="section-padding" style="background: var(--dark);">
+        <div class="container">
+            <div class="success-metrics-grid">
+                <div class="metric-item text-center reveal" data-aos="fade-up">
+                    <span class="count counter" data-target="300">0</span><span style="font-size: 2rem; color: var(--primary);">%</span>
+                    <p class="label">Viral Velocity Matrix</p>
+                </div>
+                <div class="metric-item text-center reveal" data-aos="fade-up" data-aos-delay="100">
+                    <span class="count counter" data-target="98">0</span><span style="font-size: 2rem; color: var(--primary);">%</span>
+                    <p class="label">Algorithm Alignment</p>
+                </div>
+                <div class="metric-item text-center reveal" data-aos="fade-up" data-aos-delay="200">
+                    <div style="display: flex; align-items: center; justify-content: center;">
+                        <span class="count counter" data-target="4">0</span><span style="font-size: 2rem; color: var(--primary);">x</span>
+                    </div>
+                    <p class="label">Omni-Channel Lead Gen</p>
+                </div>
+                <div class="metric-item text-center reveal" data-aos="fade-up" data-aos-delay="300">
+                    <span class="count counter" data-target="15">0</span><span style="font-size: 2rem; color: var(--primary);">M+</span>
+                    <p class="label">Daily Impressions</p>
+                </div>
+            </div>
+
+            <!-- Real-Time Node Status Expansion -->
+            <div style="margin-top: 60px; padding: 30px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);" class="reveal">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; align-items: center;">
+                    <div style="display: flex; gap: 15px; align-items: center;">
+                        <div style="width: 12px; height: 12px; background: #10B981; border-radius: 50%; box-shadow: 0 0 10px #10B981;"></div>
+                        <p style="color: var(--white); font-weight: 700; font-family: 'Space Grotesk'; letter-spacing: 1px;">ALGO-NODE: ACTIVE</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Current Throughput</p>
+                        <p style="color: var(--white); font-weight: 800; font-size: 1.2rem;">12.4 GB/s</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Active Campaign Nodes</p>
+                        <p style="color: var(--white); font-weight: 800; font-size: 1.2rem;">4,821</p>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Neural Sync Latency</p>
+                        <p style="color: #10B981; font-weight: 800; font-size: 1.2rem;">14ms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section: AI Strategy -->
+    <section class="section-padding" style="background: var(--light-bg);">
+      <div class="container">
+        <div class="algo-matrix-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 80px; align-items: center;">
+            <div class="reveal" data-aos="fade-up">
+                <h4 style="color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">Our Algorithm Matrix</h4>
+                <h2 style="margin-bottom: 30px; color: var(--text-main);">Predictive <br><span class="gradient-text">Trend Engineering</span></h2>
+                <p style="color: var(--text-muted); font-size: 1.15rem; margin-bottom: 40px; line-height: 1.8;">
+                    Luck is not a strategy. We process millions of social signals daily to predict consumer behavior, crafting content that platforms inherently want to push to the absolute top of feeds.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <div style="display: flex; gap: 20px; align-items: flex-start;" data-aos="fade-up" data-aos-delay="200">
+                        <div>
+                            <h3 style="margin-bottom: 5px;">Cognitive Media Buying</h3>
+                            <p style="font-size: 0.95rem; color: var(--text-muted);">Real-time intelligent bidding across Meta, TikTok, and Programmatic ad networks.</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 20px; align-items: flex-start;" data-aos="fade-up" data-aos-delay="400">
+                        <div>
+                            <h3 style="margin-bottom: 5px;">Micro-Engagement Architecture</h3>
+                            <p style="font-size: 0.95rem; color: var(--text-muted);">Structuring funnel pathways that capture high-intent users on the very first touch.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal" data-aos="fade-up">
+                <div style="position: relative; border-radius: 24px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-lg);">
+                    <img src="assets/digital-marketing.webp" alt="AI Marketing Graph">
+                    <div class="roi-stat-box" style="position: absolute; bottom: 20px; right: 20px; background: var(--glass); backdrop-filter: blur(10px); padding: 15px 25px; border-radius: 12px; border: 1px solid var(--border);" data-aos="zoom-in" data-aos-delay="600">
+                        <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 5px;">LIVE ROI STREAM</div>
+                        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--dark); margin: 0;">+482% Revenue</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Scale Interface -->
+        <div style="margin-top: 100px; padding: 60px; background: var(--white); border-radius: 30px; border: 1px solid var(--border); box-shadow: var(--shadow-xl);" class="reveal global-scale-interface">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;" class="global-scale-grid">
+                <div>
+                    <h2 style="margin-bottom: 25px;">The <span class="gradient-text">Global Scale</span> Interface</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 30px;">
+                        Our infrastructure isn't just a server. It's a living web of localized nodes spanning 148 countries. We don't just "run ads"—we synchronize global market sentiment in real-time.
+                    </p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div style="padding: 20px; background: var(--light-bg); border-radius: 15px;">
+                            <h4 style="color: var(--dark); margin-bottom: 5px;">1.2B</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Unique User ID Mappings</p>
+                        </div>
+                        <div style="padding: 20px; background: var(--light-bg); border-radius: 15px;">
+                            <h4 style="color: var(--dark); margin-bottom: 5px;">24/7</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Algorithmic Supervision</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="position: relative; height: 320px; background: #000000f2; border-radius: 24px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <img src="assets/hero_b.webp" 
+             alt="Global Network" 
+             style="position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; filter: brightness(0.4);">
+        
+        <div style="position: relative; z-index: 2; text-align: center;">
+            <h4 style="color: #fff; font-family: 'Space Grotesk'; font-size: 1.5rem; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase;">
+                Neural Network
+            </h4>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <span style="width: 8px; height: 8px; background: #ef4444; border-radius: 50%; box-shadow: 0 0 10px #ef4444;"></span>
+                <span style="color: #ef4444; font-weight: 800; font-size: 0.9rem; letter-spacing: 2px;">CONNECTED</span>
+            </div>
+        </div>
+    </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Institutional Pricing Section -->
+    <section class="section-padding" style="background: var(--dark);">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 60px">
+          <h4 style="color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">Investment Architecture</h4>
+          <h2 style="margin-bottom: 20px; color: var(--white);">Digital Domination Packages</h2>
+          <p style="max-width: 700px; margin: 0 auto; color: var(--text-muted);">Scaled infrastructure designed explicitly for aggressive digital market capture.</p>
+        </div>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card flip-card reveal" data-aos="fade-up">
+                <h3>Launch Phase</h3>
+                <div class="price">$500<span>/mo</span></div>
+                <ul>
+                    <li> AI Competitor Blueprint</li>
+                    <li> Micro-Influencer Network Access</li>
+                    <li> Meta Paid Ads Optimization</li>
+                    <li> Automated Funnel Scripts</li>
+                </ul>
+                <a href="contact.html"><button class="btn btn-secondary" style="width: 100%;">Initiate Sequence</button></a>
+            </div>
+            <div class="pricing-card featured flip-card reveal" data-aos-delay="100">
+                <div class="badge">OMNI-CHANNEL</div>
+                <h3>Growth Matrix</h3>
+                <div class="price">$200<span>/mo</span></div>
+                <ul>
+                    <li> Full Omni-Channel Media Buying</li>
+                    <li> TikTok Algorithm Hacking</li>
+                    <li> Programmatic Retargeting</li>
+                    <li> Dedicated Brand Executive</li>
+                    <li> Neural Design Graphics</li>
+                </ul>
+                <a href="contact.html"><button class="btn btn-primary" style="width: 100%;">Scale Globally</button></a>
+            </div>
+            <div class="pricing-card flip-card reveal" data-aos-delay="200">
+                <h3>Enterprise AI</h3>
+                <div class="price">Custom<span></span></div>
+                <ul style="color:var(--text-main);">
+                    <li> Whitelabel Algorithm Infrastructure</li>
+                    <li> Predictive Consumer Models</li>
+                    <li> Advanced Big Data Pipelines</li>
+                    <li> Uncapped Creative Production</li>
+                </ul>
+                <a href="contact.html"><button class="btn btn-secondary" style="width: 100%;">Private Briefing</button></a>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Transmissions (Testimonials) -->
+    <section class="section-padding" style="background: var(--white);">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 60px">
+          <h4 style="color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">Verified Transmissions</h4>
+          <h2 style="margin-bottom: 20px; color: var(--dark);">Network ROI Reports</h2>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card reveal" style="padding: 30px; text-align: left;">
+                <div style="color: var(--primary); margin-bottom: 15px;"></div>
+                <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 25px; line-height: 1.6;">"DigiPulse's algorithm shifted our entire ad budget within 48 hours. Our CPA dropped from $45 to $12, and we scaled from 100 to 5,000 daily leads. Absolutely terrifying precision."</p>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--dark); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700;">MC</div>
+                    <div>
+                        <h4 style="font-size: 0.95rem; margin-bottom: 2px;">Marcus Corvin</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">CMO, NeuroTech</p>
+                    </div>
+                </div>
+            </div>
+            <div class="pricing-card reveal" data-aos-delay="100" style="padding: 30px; text-align: left;">
+                <div style="color: var(--primary); margin-bottom: 15px;"></div>
+                <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 25px; line-height: 1.6;">"We were burning cash on Facebook until their Cognitive Media Buying model audited our tracking structure. We hit $2.1M monthly recurring revenue the very next quarter."</p>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--dark); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700;">SL</div>
+                    <div>
+                        <h4 style="font-size: 0.95rem; margin-bottom: 2px;">Sarah Lin</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">VP Growth, Apex Retail</p>
+                    </div>
+                </div>
+            </div>
+            <div class="pricing-card reveal" data-aos-delay="200" style="padding: 30px; text-align: left;">
+                <div style="color: var(--primary); margin-bottom: 15px;"></div>
+                <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 25px; line-height: 1.6;">"The Viral Velocity Matrix they plug you into isn't just marketing. It's a localized monopoly. No one in our vertical can compete with this volume of organic traffic."</p>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div style="width: 45px; height: 45px; border-radius: 50%; background: var(--dark); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700;">JD</div>
+                    <div>
+                        <h4 style="font-size: 0.95rem; margin-bottom: 2px;">Jonathan Draven</h4>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Founder, V-Labs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strategic Integration Partners -->
+    <section class="section-padding" style="background: var(--light-bg); border-top: 1px solid var(--border);">
+      <div class="container text-center">
+        <p style="color: var(--text-muted); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 40px;">Deep Integration Across Major Algorithm Nodes</p>
+        
+        <!-- Tech Stack Synergy Grid -->
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-bottom: 60px;" class="reveal" data-aos="fade-up">
+            <div style="opacity: 0.5; font-weight: 800; font-family: 'Space Grotesk'; font-size: 1.5rem;" data-aos="zoom-in" data-aos-delay="100">SALESFORCE</div>
+            <div style="opacity: 0.5; font-weight: 800; font-family: 'Space Grotesk'; font-size: 1.5rem;" data-aos="zoom-in" data-aos-delay="200">HUBSPOT</div>
+            <div style="opacity: 0.5; font-weight: 800; font-family: 'Space Grotesk'; font-size: 1.5rem;" data-aos="zoom-in" data-aos-delay="300">SNOWFLAKE</div>
+            <div style="opacity: 0.5; font-weight: 800; font-family: 'Space Grotesk'; font-size: 1.5rem;" data-aos="zoom-in" data-aos-delay="400">DATADOG</div>
+            <div style="opacity: 0.5; font-weight: 800; font-family: 'Space Grotesk'; font-size: 1.5rem;" data-aos="zoom-in" data-aos-delay="500">KLAVIYO</div>
+        </div>
+
+        <div class="marquee-wrapper">
+            <div class="marquee-content">
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #1877F2;">Meta</h2>
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #000000;">TikTok</h2>
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #4285F4;">Alphabet</h2>
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #0A66C2;">LinkedIn</h2>
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #95BF47;">Shopify Exchange</h2>
+                <!-- Duplicate for infinite effect -->
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #1877F2;">Meta</h2>
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #000000;">TikTok</h2>
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #4285F4;">Alphabet</h2>
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #0A66C2;">LinkedIn</h2>
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #95BF47;">Shopify Exchange</h2>
+                <!-- Third copy for smooth looping -->
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #1877F2;">Meta</h2>
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #000000;">TikTok</h2>
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #4285F4;">Alphabet</h2>
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #0A66C2;">LinkedIn</h2>
+                <h2 style="font-family: 'Space Grotesk'; font-size: 1.8rem; color: #95BF47;">Shopify Exchange</h2>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Algorithmic Pipeline -->
+    <section class="section-padding" style="background: var(--dark); color: var(--white);">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 60px">
+          <h4 style="color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">Methodology</h4>
+          <h2 style="margin-bottom: 20px; color: var(--white);">The Algorithmic Pipeline</h2>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card glow-card reveal" style="background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.1); padding: 25px; text-align: center;">
+                <img src="assets/audit_node.webp" alt="Data Audit Visualization" style="width: 100%; height: 160px; object-fit: cover; border-radius: 12px; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.1);">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">1. Deep Data Audit</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">We scrape your historical ad account data and feed it into our neural analyzer to detect exact friction points and misallocated budgets.</p>
+            </div>
+            <div class="pricing-card glow-card reveal" data-aos-delay="100" style="background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.1); padding: 25px; text-align: center;">
+                <img src="assets/ChatGPTImageApr9202610_43_04A.webp" alt="ML Injection Visualization" style="width: 100%; height: 160px; object-fit: cover; border-radius: 12px; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.1);">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">2. ML Injection</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Proprietary machine learning clusters deploy 1,000+ localized ad variants simultaneously across all social platforms to find the lowest CPA.</p>
+            </div>
+            <div class="pricing-card glow-card reveal" data-aos-delay="200" style="background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.1); padding: 25px; text-align: center;">
+                <img src="assets/ui.webp" alt="Omni-channel Scale Visualization" style="width: 100%; height: 160px; object-fit: cover; border-radius: 12px; margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.1);">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">3. Omni-channel Scale</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Once a control variable is verified, the algorithm automatically reallocates 90% of the budget to scale that exact funnel globally.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Case Studies -->
+    <section class="section-padding" style="background: var(--light-bg);">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 60px">
+          <h4 style="color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">Proof of Action</h4>
+          <h2 style="margin-bottom: 20px; color: var(--dark);">Featured Case Studies</h2>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card flip-card reveal" style="padding: 30px; text-align: left; background: var(--white); border: 1px solid var(--border);">
+                <div style="font-family: 'Space Grotesk'; font-size: 2.5rem; font-weight: 800; color: var(--dark); margin-bottom: 10px;">482%</div>
+                <h3 style="color: var(--primary); font-size: 1rem; text-transform: uppercase; margin-bottom: 15px;">Lift in Total ROAS</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">E-Commerce SaaS provider scaling from $50k/mo ad spend to $1.2M/mo in 90 days following our custom pixel modeling.</p>
+                <div style="height: 4px; width: 100%; background: var(--light-bg); border-radius: 2px; overflow: hidden;">
+                    <div style="height: 100%; width: 90%; background: #10B981;"></div>
+                </div>
+            </div>
+            <div class="pricing-card flip-card reveal" data-aos-delay="100" style="padding: 30px; text-align: left; background: var(--white); border: 1px solid var(--border);">
+                <div style="font-family: 'Space Grotesk'; font-size: 2.5rem; font-weight: 800; color: var(--dark); margin-bottom: 10px;">$4.5M</div>
+                <h3 style="color: var(--primary); font-size: 1rem; text-transform: uppercase; margin-bottom: 15px;">New Revenue Captured</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">B2B enterprise networking firm leveraged our server-side tracking pipelines to capture lost leads ignored by native ad blockers.</p>
+                <div style="height: 4px; width: 100%; background: var(--light-bg); border-radius: 2px; overflow: hidden;">
+                    <div style="height: 100%; width: 100%; background: #10B981;"></div>
+                </div>
+            </div>
+            <div class="pricing-card flip-card reveal" data-aos-delay="200" style="padding: 30px; text-align: left; background: var(--white); border: 1px solid var(--border);">
+                <div style="font-family: 'Space Grotesk'; font-size: 2.5rem; font-weight: 800; color: var(--dark); margin-bottom: 10px;">$12.10</div>
+                <h3 style="color: var(--primary); font-size: 1rem; text-transform: uppercase; margin-bottom: 15px;">Cost Per Acquisition</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">A consumer fitness brand completely dominated TikTok native feeds via our LLM-generated UGC hooks. CPA dropped by massive 74%.</p>
+                <div style="height: 4px; width: 100%; background: var(--light-bg); border-radius: 2px; overflow: hidden;">
+                    <div style="height: 100%; width: 85%; background: #10B981;"></div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology Stack Integrations -->
+    <section class="section-padding" style="background: var(--white);">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 60px">
+          <h4 style="color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">Infrastructure</h4>
+          <h2 style="margin-bottom: 20px; color: var(--dark);">API & Platform Synergy</h2>
+          <p style="max-width: 700px; margin: 0 auto; color: var(--text-muted);">Our core neural engine natively interfaces with your existing growth stack, aggregating multi-channel data into a single source of absolute truth.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card glow-card reveal" style="padding: 40px 30px; text-align: center; border: 1px solid var(--border); background: var(--light-bg); box-shadow: none;">
+                <i data-lucide="share-2" style="width: 48px; height: 48px; color: #1877F2; margin: 0 auto 20px;"></i>
+                <h3 style="color: var(--dark); margin-bottom: 15px; font-size: 1.2rem;">Social Graphs</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Bi-directional API sync with Meta, TikTok, and Snap. We pull engagement metrics and push optimized audience clusters in real-time.</p>
+            </div>
+            <div class="pricing-card glow-card reveal" data-aos-delay="100" style="padding: 40px 30px; text-align: center; border: 1px solid var(--border); background: var(--light-bg); box-shadow: none;">
+                <i data-lucide="shopping-cart" style="width: 48px; height: 48px; color: #10B981; margin: 0 auto 20px;"></i>
+                <h3 style="color: var(--dark); margin-bottom: 15px; font-size: 1.2rem;">Commerce Engines</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Native plugins for Shopify, WooCommerce, and Magento to dynamically calculate LTV and ROAS server-side.</p>
+            </div>
+            <div class="pricing-card glow-card reveal" data-aos-delay="200" style="padding: 40px 30px; text-align: center; border: 1px solid var(--border); background: var(--light-bg); box-shadow: none;">
+                <i data-lucide="database" style="width: 48px; height: 48px; color: var(--primary); margin: 0 auto 20px;"></i>
+                <h3 style="color: var(--dark); margin-bottom: 15px; font-size: 1.2rem;">CRM Pipelines</h3>
+                <p style="color: var(--text-muted); font-size: 0.95rem;">Webhook integrations with Salesforce, HubSpot, and Klaviyo matching offline conversions back to top-of-funnel ad clicks.</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership Team -->
+    <section class="section-padding" style="background: var(--light-bg);">
+      <div class="container">
+        <div class="text-center" style="margin-bottom: 60px">
+          <h4 style="color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">Command Core</h4>
+          <h2 style="margin-bottom: 20px; color: var(--dark);">Architects of Growth</h2>
+          <p style="max-width: 700px; margin: 0 auto; color: var(--text-muted);">The engineering and strategic minds maintaining our proprietary performance marketing matrix.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+            <div class="pricing-card team-card reveal" data-aos="fade-up" style="padding: 0; overflow: hidden; background: var(--white);">
+                <div class="team-image-container">
+                    <img src="assets/uifaces-popular-avatar (3).webp" alt="Julian Cross" class="team-image" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="padding: 25px; text-align: center;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 5px; color: var(--dark);">Julian Cross</h3>
+                    <p style="color: var(--primary); font-size: 0.9rem; font-weight: 700; text-transform: uppercase;">Chief Executive Officer</p>
+                </div>
+            </div>
+            <div class="pricing-card team-card reveal" data-aos-delay="100" style="padding: 0; overflow: hidden; background: var(--white);">
+                <div class="team-image-container">
+                    <img src="assets/uifaces-popular-avatar (5).webp" alt="Elena Vance" class="team-image" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="padding: 25px; text-align: center;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 5px; color: var(--dark);">Elena Vance</h3>
+                    <p style="color: var(--primary); font-size: 0.9rem; font-weight: 700; text-transform: uppercase;">Head of Machine Learning</p>
+                </div>
+            </div>
+            <div class="pricing-card team-card reveal" data-aos-delay="200" style="padding: 0; overflow: hidden; background: var(--white);">
+                <div class="team-image-container">
+                    <img src="assets/uifaces-popular-avatar (4).webp" alt="Marcus Ren" class="team-image" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="padding: 25px; text-align: center;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 5px; color: var(--dark);">Marcus Ren</h3>
+                    <p style="color: var(--primary); font-size: 0.9rem; font-weight: 700; text-transform: uppercase;">VP, Media Buying</p>
+                </div>
+            </div>
+            <div class="pricing-card team-card reveal" data-aos-delay="300" style="padding: 0; overflow: hidden; background: var(--white);">
+                <div class="team-image-container">
+                    <img src="assets/uifaces-popular-avatar (6).webp" alt="Chloe Sterling" class="team-image" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div style="padding: 25px; text-align: center;">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 5px; color: var(--dark);">Chloe Sterling</h3>
+                    <p style="color: var(--primary); font-size: 0.9rem; font-weight: 700; text-transform: uppercase;">Creative Director</p>
+                </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Protocol -->
+    <section class="section-padding" style="background: var(--dark); color: var(--white);">
+        <div class="container text-center" style="max-width: 800px;">
+            
+            <h2 style="margin-bottom: 25px;">Enterprise-Grade Data Compliance</h2>
+            <p style="color: var(--white); font-size: 1.1rem; line-height: 1.8;">Our algorithmic pipelines manage highly sensitive behavioral data arrays. To ensure absolute immunity to breaches, our data warehouses are end-to-end encrypted and strictly compliant with GDPR and CCPA legislative standards.</p>
+            <p style="color: #10B981; font-weight: 700; margin-top: 20px; font-family: 'Space Grotesk'; letter-spacing: 1px;">SYSTEM INTEGRITY: 100%</p>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+             <a href="index.html" class="logo" style="margin-bottom: 25px; display: block;">
+              <img src="assets/stackly logo RED.webp" style="height: 100px;">
+            </a>
+            <p class="footer-description">
+              Elite-tier performance marketing for brands that demand authority. Powered by algorithms, executed with precision.
+            </p>
+            <div class="footer-socials">
+              <a href="404.html" aria-label="Facebook">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3l-.5 3h-2.5v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+              </a>
+              <a href="404.html" aria-label="Twitter">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="service.html">Services</a></li>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Agency</h4>
+            <ul>
+              <li><a href="404.html">Our Neural Network</a></li>
+              <li><a href="404.html">Digital Insights</a></li>
+              <li><a href="404.html">Methodology</a></li>
+              <li><a href="404.html">Deploy Team</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Direct Transmission</h4>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 10px;">HQ: 125 Innovation Way, <br>Silicon Valley, CA</p>
+            <p style="color: var(--primary); font-weight: 700;">+1 (800) DIGI-PULSE</p>
+          </div>
+          <div class="footer-col footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Subscribe to receive our latest algorithmic growth strategies.</p>
+            <form action="404.html">
+              <input type="email" placeholder="Your work email" required />
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-bottom-grid">
+            <p>&copy; 2026 DigiPulse Performance. All rights reserved.</p>
+            <div class="footer-policy-links">
+              <a href="404.html">Privacy Protocol</a>
+              <a href="404.html">Security Terms</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
+
+
+
+

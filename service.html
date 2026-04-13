@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services | AI Growth Marketing Solutions</title>
+    <meta name="description" content="Explore our Omni-Channel growth services." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <link rel="icon" type="image/webp" href="assets/stackly logo RED.webp">
+    <style>
+        .deployment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .signal-mapping-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        @media (max-width: 991px) {
+            .deployment-grid {
+                gap: 40px;
+            }
+        }
+        @media (max-width: 768px) {
+            .deployment-grid {
+                grid-template-columns: 1fr !important;
+                gap: 50px;
+            }
+            .signal-mapping-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        @media (max-width: 450px) {
+            .signal-mapping-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .deployment-grid h2 {
+                font-size: 2rem !important;
+            }
+        }
+        .faq-item {
+            cursor: pointer;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .faq-item:hover .faq-answer {
+            max-height: 500px;
+            opacity: 1;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+        .faq-question {
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+        .faq-item:hover .faq-question::after {
+            transform: rotate(45deg);
+            content: '×';
+        }
+        .integration-btn {
+            padding: 10px 25px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+        }
+        .integration-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(222, 31, 38, 0.2);
+        }
+    </style>
+</head>
+
+  <body>
+    <!-- Preloader -->
+    <div class="bankio-loader">
+      <div class="bankio-loader-text">INITIALIZING SERVICES</div>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+      <div class="container">
+        <a href="index.html" class="logo">
+          <img src="assets/stackly logo RED.webp" alt="Stackly Logo" style="height: 100px; vertical-align: middle;" />
+        </a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="service.html" class="active">Service</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="nav-mobile-only"><a href="login.html">Login</a></li>
+          </ul>
+        </nav>
+        <div class="header-btns">
+          <a href="login.html" class="btn btn-primary">Login</a>
+        </div>
+        <button id="navToggle" class="nav-toggle">☰</button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" style="position: relative;">
+      <video src="assets/service.mp4" class="hero-video" autoplay loop muted playsinline style="object-fit:cover; pointer-events:none; position:absolute; inset:0; width:100%; height:100%;"></video>
+      <div class="hero-overlay"></div>
+      <div class="container text-center">
+        <div class="badge-elite" data-aos="fade-down">Scale. Convert. Dominate.</div>
+        <h1 data-aos="fade-up">
+          Omni-Channel <br /><span class="gradient-text">Expansion Modules</span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="section-padding" style="background: var(--light-bg);">
+        <div class="container">
+            <div class="pricing-grid" style="align-items: stretch;">
+                <div class="pricing-card reveal" style="padding: 30px; display: flex; flex-direction: column;" data-aos="fade-up">
+                    <h3>Viral Content Engine</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; flex: 1;">We reverse-engineer the TikTok, Reels, and Shorts algorithm to flood your brand with massive organic reach.</p>
+                    <a href="404.html" style="display: inline-block; padding: 10px 22px; border: 2px solid var(--primary); border-radius: 10px; color: var(--primary); font-weight: 700; text-align: center; transition: all 0.3s ease; align-self: flex-start;" onmouseenter="this.style.background='var(--primary)';this.style.color='#fff';" onmouseleave="this.style.background='transparent';this.style.color='var(--primary)';">Deploy Engine</a>
+                </div>
+                <div class="pricing-card reveal" style="padding: 30px; display: flex; flex-direction: column;" data-aos="fade-up" data-aos-delay="100">
+                    <h3>Cognitive Media Buying</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; flex: 1;">Aggressive Meta and Google Ads management powered by predictive analytics that cut CPA by half.</p>
+                    <a href="404.html" style="display: inline-block; padding: 10px 22px; border: 2px solid var(--primary); border-radius: 10px; color: var(--primary); font-weight: 700; text-align: center; transition: all 0.3s ease; align-self: flex-start;" onmouseenter="this.style.background='var(--primary)';this.style.color='#fff';" onmouseleave="this.style.background='transparent';this.style.color='var(--primary)';">Scale ROI</a>
+                </div>
+                <div class="pricing-card reveal" style="padding: 30px; display: flex; flex-direction: column;" data-aos="fade-up" data-aos-delay="200">
+                    <h3>Micro-Influencer Syndication</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; flex: 1;">We active thousands of niche creators simultaneously to blanket social media with your branded product.</p>
+                    <a href="404.html" style="display: inline-block; padding: 10px 22px; border: 2px solid var(--primary); border-radius: 10px; color: var(--primary); font-weight: 700; text-align: center; transition: all 0.3s ease; align-self: flex-start;" onmouseenter="this.style.background='var(--primary)';this.style.color='#fff';" onmouseleave="this.style.background='transparent';this.style.color='var(--primary)';">Build Network</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ancillary Deployment Modules -->
+    <section class="section-padding" style="background: var(--dark);">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px">
+                <h4 style="color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">Technical Operations</h4>
+                <h2 style="margin-bottom: 20px; color: var(--white);">Ancillary Deployments</h2>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card reveal" data-aos="fade-up" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); padding: 30px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" onmouseenter="this.style.borderColor='var(--primary)';this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 35px rgba(222, 31, 38, 0.2)';" onmouseleave="this.style.borderColor='rgba(255,255,255,0.1)';this.style.transform='none';this.style.boxShadow='none';">
+                    <h3 style="color: var(--white); margin-bottom: 15px;">Conversion Rate Optimization (CRO)</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 25px;">Split testing landing pages with micro-adjustments to boost conversion percentages.</p>
+                    <ul style="color: var(--text-muted); font-size: 0.9rem;">
+                        <li> Heatmap Tracking</li>
+                        <li> Dynamic Headlines</li>
+                    </ul>
+                </div>
+                <div class="pricing-card reveal" data-aos-delay="100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); padding: 30px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" onmouseenter="this.style.borderColor='var(--primary)';this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 35px rgba(222, 31, 38, 0.2)';" onmouseleave="this.style.borderColor='rgba(255,255,255,0.1)';this.style.transform='none';this.style.boxShadow='none';">
+                    <h3 style="color: var(--white); margin-bottom: 15px;">Programmatic SEO</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 25px;">Generating tens of thousands of targeted landing pages automatically tied to dynamic search volume.</p>
+                    <ul style="color: var(--text-muted); font-size: 0.9rem;">
+                        <li> API-Driven Content</li>
+                        <li> Infinite Indexation</li>
+                    </ul>
+                </div>
+                <div class="pricing-card reveal" data-aos="fade-up" data-aos-delay="200" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); padding: 30px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" onmouseenter="this.style.borderColor='var(--primary)';this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 35px rgba(222, 31, 38, 0.2)';" onmouseleave="this.style.borderColor='rgba(255,255,255,0.1)';this.style.transform='none';this.style.boxShadow='none';">
+                    <h3 style="color: var(--white); margin-bottom: 15px;">Deep CRM Neural Sync</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 25px;">Connecting ad pixel data perfectly with your backend sales software for true Life-Time Value attribution.</p>
+                    <ul style="color: var(--text-muted); font-size: 0.9rem;">
+                        <li> Salesforce Integration</li>
+                        <li> Offline Tracking</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Performance Comparison Matrix -->
+            <div style="margin-top: 100px; overflow-x: auto;" class="reveal" data-aos="fade-up">
+                <table style="width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; color: var(--white);">
+                    <thead>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                            <th style="padding: 25px; text-align: left; background: rgba(222, 31, 38, 0.1); color: var(--primary);">Growth Metric</th>
+                            <th style="padding: 25px; text-align: left;">Traditional Agency</th>
+                            <th style="padding: 25px; text-align: left; background: rgba(222, 31, 38, 0.05);">DigiPulse Algorithmic</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);" data-aos="fade-right" data-aos-delay="100">
+                            <td style="padding: 20px 25px; font-weight: 700;">Creative Testing</td>
+                            <td style="padding: 20px 25px; color: var(--text-muted);">Manual A/B (1-2 weekly)</td>
+                            <td style="padding: 20px 25px;">Automated Neural (1,000+ daily)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);" data-aos="fade-right" data-aos-delay="200">
+                            <td style="padding: 20px 25px; font-weight: 700;">Bidding Logic</td>
+                            <td style="padding: 20px 25px; color: var(--text-muted);">Standard Bio/Rules</td>
+                            <td style="padding: 20px 25px;">Direct Graph API (Sub-second)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);" data-aos="fade-right" data-aos-delay="300">
+                            <td style="padding: 20px 25px; font-weight: 700;">Attribution Window</td>
+                            <td style="padding: 20px 25px; color: var(--text-muted);">7-Day Click / 1-Day View</td>
+                            <td style="padding: 20px 25px;">Full CRM Neural Mapping (Infinite)</td>
+                        </tr>
+                        <tr data-aos="fade-right" data-aos-delay="400">
+                            <td style="padding: 20px 25px; font-weight: 700;">Scale Velocity</td>
+                            <td style="padding: 20px 25px; color: var(--text-muted);">Linear / Linear</td>
+                            <td style="padding: 20px 25px;">Exponential (Algorithmic)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intelligence FAQ -->
+    <section class="section-padding" style="background: var(--light-bg);">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px">
+                <h4 style="color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">Briefings</h4>
+                <h2 style="margin-bottom: 20px; color: var(--dark);">Intelligence FAQ</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item reveal" style="border: 1px solid var(--border); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" onmouseenter="this.style.borderColor='var(--primary)';this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(222, 31, 38, 0.1)';" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='none';this.style.boxShadow='none';">
+                    <div class="faq-question">What is your minimum ad spend requirement?</div>
+                    <div class="faq-answer">Due to the volume of data required to train our proprietary bidding models, we require an active ad spend of at least $15,000 per month. This threshold ensures our Neural Core has enough daily signal to differentiate between baseline fluctuations and genuine conversion trends, preventing "statistical noise" from triggering false-positive budget scale-ups.</div>
+                </div>
+                <div class="faq-item reveal" data-aos-delay="50" style="border: 1px solid var(--border); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" onmouseenter="this.style.borderColor='var(--primary)';this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(222, 31, 38, 0.1)';" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='none';this.style.boxShadow='none';">
+                    <div class="faq-question">How fast can you deploy a campaign?</div>
+                    <div class="faq-answer">Once your primary onboarding audit is complete, our automated copy and creative synthesis scripts require exactly 72 hours to map to your brand assets. This includes a 48-hour "staged training" phase where the algorithm observes your historical data flow before executing the first live native bid across the network.</div>
+                </div>
+                <div class="faq-item reveal" data-aos-delay="100" style="border: 1px solid var(--border); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" onmouseenter="this.style.borderColor='var(--primary)';this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 28px rgba(222, 31, 38, 0.1)';" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='none';this.style.boxShadow='none';">
+                    <div class="faq-question">Do I retain ownership of the tracking pixels?</div>
+                    <div class="faq-answer">Absolutely. All algorithmic learnings, pixel tracking history, and generated creative derivations remain 100% owned by your internal brand node. We function as a secure technical layer; your data never leaves your proprietary environment, and you retain full IP rights to every asset generated during our partnership.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deployment Tiering Expansion -->
+    <section class="section-padding" style="background: var(--light-bg); border-top: 1px solid var(--border);">
+        <div class="container">
+            <div class="deployment-grid">
+                <div class="reveal">
+                    <h2 style="margin-bottom: 25px;">The <span class="gradient-text">Deployment</span> Tiering</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 30px;">
+                        Not every brand requires a dedicated machine learning cluster. Our services are tiered based on data throughput requirements and the granularity of predictive modeling needed for your vertical.
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div style="padding: 20px; background: var(--white); border-radius: 12px; border: 1px solid var(--border); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" onmouseenter="this.style.borderColor='var(--primary)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 10px 28px rgba(222, 31, 38, 0.12)';" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='none';this.style.boxShadow='none';">
+                            <h4 style="color: var(--primary); margin-bottom: 5px;">Tier 1: Standard Sync</h4>
+                            <p style="font-size: 0.85rem;">Ideal for brands with $10k - $100k monthly spend. Focuses on Meta/Google API sync and automated copy generation.</p>
+                        </div>
+                        <div style="padding: 20px; background: var(--white); border-radius: 12px; border: 1px solid var(--border); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" onmouseenter="this.style.borderColor='var(--primary)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 10px 28px rgba(222, 31, 38, 0.12)';" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='none';this.style.boxShadow='none';">
+                            <h4 style="color: var(--primary); margin-bottom: 5px;">Tier 2: Neural Dedication</h4>
+                            <p style="font-size: 0.85rem;">For spend over $100k. Includes dedicated ML clusters for multivariate testing and programmatic UGC rotation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal">
+                     <div style="padding: 40px; background: var(--dark); border-radius: 24px; color: var(--white); position: relative; overflow: hidden;">
+                        <div style="position: absolute; top: -20px; right: -20px; width: 150px; height: 150px; background: var(--primary); opacity: 0.1; filter: blur(50px);"></div>
+                        <h3 style="margin-bottom: 20px; color: var(--white);">Live Cluster Load</h3>
+                        <div style="height: 10px; width: 100%; background: rgba(255,255,255,0.05); border-radius: 5px; margin-bottom: 30px;">
+                            <div style="height: 100%; width: 78%; background: var(--primary); border-radius: 5px; box-shadow: 0 0 15px var(--primary);"></div>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Current Global Algorithmic Output: <span style="color: var(--white); font-weight: 700;">4.8 TB/hr</span></p>
+                        <ul style="color: var(--text-muted); font-size: 0.85rem;">
+                            <li>• Alpha Clusters: 92% Capacity</li>
+                            <li>• Beta Hubs: 64% Capacity</li>
+                            <li>• Gamma Relays: 81% Capacity</li>
+                        </ul>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Signal Mapping -->
+    <section class="section-padding" style="background: var(--white);">
+       <div class="container text-center">
+    <h4 style="color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">The Data Pathway</h4>
+    <h2 style="color: var(--dark); margin-bottom: 60px;">Success Signal Mapping</h2>
+    <div class="signal-mapping-grid reveal">
+        <div style="padding: 30px; background: var(--light-bg); border-radius: 20px; border: 1px solid var(--border); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" onmouseenter="this.style.borderColor='var(--primary)';this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 30px rgba(222, 31, 38, 0.12)';" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='none';this.style.boxShadow='none';">
+            <div style="margin-bottom: 15px; width: 40px; height: 40px; margin-inline: auto;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+            </div>
+            <h4 style="margin-bottom: 10px;">Impression</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Initial visual capture. Measuring scroll-stop velocity and visual contrast coefficients.</p>
+        </div>
+
+        <div style="padding: 30px; background: var(--light-bg); border-radius: 20px; border: 1px solid var(--border); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" onmouseenter="this.style.borderColor='var(--primary)';this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 30px rgba(222, 31, 38, 0.12)';" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='none';this.style.boxShadow='none';">
+            <div style="margin-bottom: 15px; width: 40px; height: 40px; margin-inline: auto;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    <path d="M8 9h8"></path>
+                    <path d="M8 13h6"></path>
+                </svg>
+            </div>
+            <h4 style="margin-bottom: 10px;">Sentiment</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Analyzing user comments and interaction intensity through NLP models.</p>
+        </div>
+
+        <div style="padding: 30px; background: var(--light-bg); border-radius: 20px; border: 1px solid var(--border); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" onmouseenter="this.style.borderColor='var(--primary)';this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 30px rgba(222, 31, 38, 0.12)';" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='none';this.style.boxShadow='none';">
+            <div style="margin-bottom: 15px; width: 40px; height: 40px; margin-inline: auto;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="12" r="6"></circle>
+                    <circle cx="12" cy="12" r="2"></circle>
+                </svg>
+            </div>
+            <h4 style="margin-bottom: 10px;">Intent</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Predicting the exact moment of purchase intent based on sub-second browsing patterns.</p>
+        </div>
+
+        <div style="padding: 30px; background: var(--light-bg); border-radius: 20px; border: 1px solid var(--border); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);" onmouseenter="this.style.borderColor='var(--primary)';this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 30px rgba(222, 31, 38, 0.12)';" onmouseleave="this.style.borderColor='var(--border)';this.style.transform='none';this.style.boxShadow='none';">
+            <div style="margin-bottom: 15px; width: 40px; height: 40px; margin-inline: auto;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+            </div>
+            <h4 style="margin-bottom: 10px;">Conversion</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">The final event. Logged into your CRM and fed back into the model in real-time.</p>
+        </div>
+    </div>
+</div>
+    </section>
+
+    <!-- Reporting Protocol -->
+    <section class="section-padding" style="background: var(--white);">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px">
+                <h4 style="color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">Transparency</h4>
+                <h2 style="color: var(--dark);">Live Action Reporting</h2>
+            </div>
+            <div class="dashboard-grid">
+                <div class="pricing-card reveal" style="padding: 40px;">
+                    
+                    <h3 style="color: var(--dark); margin-bottom: 15px;">Daily Slack Inject</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">Every morning at 08:00 EST, our data nodes drop a raw summary of the previous 24 hours directly into a shared Slack channel. Total Ad Spend, CPA, and Total Revenue mapped explicitly.</p>
+                </div>
+                <div class="pricing-card reveal" data-aos-delay="100" style="padding: 40px;">
+                    
+                    <h3 style="color: var(--dark); margin-bottom: 15px;">Brand Console Access</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">You are immediately provisioned a login to our secure portal, granting you 24/7 access to live bid adjustments, split test results, and our predictive revenue modeling graph.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integration Ecosystem -->
+    <section class="section-padding" style="background: var(--light-bg); border-top: 1px solid var(--border);">
+        <div class="container text-center">
+            <h4 style="color: var(--primary); margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase;">The Ecosystem</h4>
+            <h2 style="color: var(--dark); margin-bottom: 40px;">Native API Integrations</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; max-width: 900px; margin: 0 auto;">
+                <a href="404.html" class="integration-btn">Salesforce</a>
+                <a href="404.html" class="integration-btn">HubSpot</a>
+                <a href="404.html" class="integration-btn">Marketo</a>
+                <a href="404.html" class="integration-btn">Datadog</a>
+                <a href="404.html" class="integration-btn">Stripe Connect</a>
+                <a href="404.html" class="integration-btn">Mixpanel</a>
+                <a href="404.html" class="integration-btn">GCP BigQuery</a>
+                <a href="404.html" class="integration-btn">Segment</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+             <a href="index.html" class="logo" style="margin-bottom: 25px; display: block;">
+              <img src="assets/stackly logo RED.webp" style="height: 100px;">
+            </a>
+            <p class="footer-description">
+              Elite-tier performance marketing for brands that demand authority. Powered by algorithms, executed with precision.
+            </p>
+            <div class="footer-socials">
+              <a href="404.html" aria-label="Facebook">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3l-.5 3h-2.5v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+              </a>
+              <a href="404.html" aria-label="Twitter">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Agency</h4>
+            <ul>
+              <li><a href="404.html">Our Neural Network</a></li>
+              <li><a href="404.html">Digital Insights</a></li>
+              <li><a href="404.html">Methodology</a></li>
+              <li><a href="404.html">Deploy Team</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Direct Transmission</h4>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 10px;">HQ: 125 Innovation Way, <br>Silicon Valley, CA</p>
+            <p style="color: var(--primary); font-weight: 700;">+1 (800) DIGI-PULSE</p>
+          </div>
+          <div class="footer-col footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Subscribe to receive our latest algorithmic growth strategies.</p>
+            <form action="404.html">
+              <input type="email" placeholder="Your work email" required />
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-bottom-grid">
+            <p>&copy; 2026 DigiPulse Performance. All rights reserved.</p>
+            <div class="footer-policy-links">
+              <a href="404.html">Privacy Protocol</a>
+              <a href="404.html">Security Terms</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
+
+
+
+
+
